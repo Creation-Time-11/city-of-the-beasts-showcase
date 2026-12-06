@@ -141,9 +141,12 @@
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-forest-950/90 border border-brass-400/40 text-[10px] font-mono uppercase tracking-wider text-brass-300">
               Amazonia · Plate
             </div>
-            <div class="absolute bottom-3 right-3">
+            <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
+              <button type="button" id="cover-image-url-btn" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-forest-950/90 hover:bg-forest-900 text-brass-300 border border-brass-400/45 text-[11px] font-mono cursor-pointer transition-colors">
+                <span>Image URL</span>
+              </button>
               <label id="cover-image-upload-label" for="cover-image-upload" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-forest-950/90 hover:bg-forest-900 text-parchment-100 border border-brass-400/45 text-[11px] font-mono cursor-pointer transition-colors">
-                <span id="cover-upload-label">Change Cover Art</span>
+                <span id="cover-upload-label">Upload Cover</span>
               </label>
               <input type="file" id="cover-image-upload" accept="image/*" class="hidden" disabled />
             </div>
@@ -157,11 +160,17 @@
               <canvas id="cover-story-canvas" class="hidden w-full h-full block"></canvas>
               <video id="cover-local-video" src="media/story.mp4" class="w-full h-full object-cover" autoplay loop muted playsinline></video>
             </div>
-            <div class="p-2.5 bg-forest-950 border-t border-brass-400/25 flex items-center justify-between gap-2 shrink-0">
-              <label id="cover-video-upload-label" for="cover-video-upload" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forest-900 hover:bg-forest-800 text-parchment-100 border border-brass-400/40 text-[11px] font-mono cursor-pointer transition-colors">
-                <span>Load Video</span>
-              </label>
-              <input type="file" id="cover-video-upload" accept="video/*" class="hidden" disabled />
+            <div class="p-2.5 bg-forest-950 border-t border-brass-400/25 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <label id="cover-video-upload-label" for="cover-video-upload" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forest-900 hover:bg-forest-800 text-parchment-100 border border-brass-400/40 text-[11px] font-mono cursor-pointer transition-colors">
+                  <span>Upload Video</span>
+                </label>
+                <input type="file" id="cover-video-upload" accept="video/*" class="hidden" disabled />
+
+                <button type="button" id="cover-video-url-btn" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forest-900 hover:bg-forest-800 text-brass-300 border border-brass-400/40 text-[11px] font-mono cursor-pointer transition-colors">
+                  <span>Video URL</span>
+                </button>
+              </div>
 
               <button type="button" id="cover-video-mute-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-forest-900 hover:bg-forest-800 text-brass-300 border border-brass-400/45 text-[11px] font-mono transition-colors cursor-pointer">
                 <span id="video-mute-icon"></span>
@@ -308,9 +317,9 @@
           type="button"
           id="publish-cloud-btn"
           class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brass-400 hover:bg-brass-300 text-forest-950 font-semibold text-xs transition-colors cursor-pointer shadow-sm"
-          title="Media Guide for All Viewers"
+          title="Publish Editor Uploads Live to All Viewers"
         >
-          <span>Publish</span>
+          <span>Publish Live</span>
         </button>
 
         <button
@@ -382,15 +391,26 @@
             <h3 class="font-display text-lg font-bold text-parchment-100">Group / Cast Photo</h3>
           </div>
 
-          <label
-            id="homepage-cast-photo-label"
-            for="homepage-cast-photo-upload"
-            class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-brass-300 border border-brass-400/45 font-mono text-xs cursor-pointer transition-colors"
-            title="Upload a Group / Cast Photo (Editor Only)"
-          >
-            <span>Upload Cast Photo</span>
-          </label>
-          <input type="file" id="homepage-cast-photo-upload" accept="image/*" class="hidden" disabled />
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="homepage-cast-photo-url-btn"
+              class="hidden inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-brass-300 border border-brass-400/45 font-mono text-xs cursor-pointer transition-colors"
+              title="Use an Online Image URL for Cast Photo"
+            >
+              <span>Image URL</span>
+            </button>
+
+            <label
+              id="homepage-cast-photo-label"
+              for="homepage-cast-photo-upload"
+              class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-brass-300 border border-brass-400/45 font-mono text-xs cursor-pointer transition-colors"
+              title="Upload a Group / Cast Photo (Editor Only)"
+            >
+              <span>Upload Cast Photo</span>
+            </label>
+            <input type="file" id="homepage-cast-photo-upload" accept="image/*" class="hidden" disabled />
+          </div>
         </div>
 
         <div id="homepage-cast-photo-frame" class="relative w-full h-56 sm:h-72 rounded-xl overflow-hidden bg-forest-900 border border-brass-400/25 flex items-center justify-center">
@@ -506,9 +526,92 @@
     </div>
   </div>
 
+  <!-- Custom Media URL Modal (for Editor) -->
+  <div id="media-url-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-2xl bg-forest-900 border border-brass-400/45 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-forest-950 border-b border-brass-400/25 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-brass-400">Online Media Link</p>
+          <h3 id="media-url-modal-title" class="font-display text-lg font-bold text-parchment-100">Set Media URL</h3>
+        </div>
+        <button type="button" id="close-media-url-modal-btn" class="text-parchment-200 hover:text-brass-400 text-lg font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <form id="media-url-modal-form" class="p-6 space-y-4">
+        <div class="space-y-1.5">
+          <label for="media-url-modal-input" class="block font-mono text-xs uppercase tracking-wider text-brass-300">Direct Online File URL</label>
+          <input
+            type="url"
+            id="media-url-modal-input"
+            required
+            placeholder="https://example.com/file.jpg"
+            class="w-full rounded-lg bg-forest-950 border border-brass-400/35 px-3.5 py-2.5 text-sm text-parchment-100 focus:outline-none focus:border-brass-400"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-lg bg-brass-400 hover:bg-brass-300 text-forest-950 font-semibold text-sm transition-colors cursor-pointer"
+        >
+          Apply Online Link
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Publish Live to All Viewers Modal -->
+  <div id="publish-live-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-lg w-full rounded-2xl bg-forest-900 border border-brass-400/45 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-forest-950 border-b border-brass-400/25 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-brass-400">Sync to GitHub Live Site</p>
+          <h3 class="font-display text-lg font-bold text-parchment-100">Publish Editor Uploads to All Viewers</h3>
+        </div>
+        <button type="button" id="close-publish-modal-btn" class="text-parchment-200 hover:text-brass-400 text-lg font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-parchment-100">
+        <p class="font-serif text-parchment-200/90 leading-relaxed">
+          Enter your GitHub Personal Access Token once to upload your selected images, video, and audio directly to <span class="font-mono text-brass-300">Creation-Time-11/city-of-the-beasts-showcase</span> so every viewer sees them immediately.
+        </p>
+        <div class="space-y-1.5">
+          <label for="github-pat-input" class="block font-mono text-xs uppercase tracking-wider text-brass-300">GitHub Personal Access Token (repo scope)</label>
+          <input
+            type="password"
+            id="github-pat-input"
+            placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+            class="w-full rounded-lg bg-forest-950 border border-brass-400/35 px-3.5 py-2.5 text-sm font-mono text-parchment-100 focus:outline-none focus:border-brass-400"
+          />
+          <p class="font-mono text-[11px] text-parchment-200/70">
+            Create one at GitHub → Settings → Developer settings → Personal access tokens (Tokens classic) with <span class="text-brass-300">repo</span> checked.
+          </p>
+        </div>
+        <div id="publish-progress-box" class="hidden rounded-lg bg-forest-950 border border-brass-400/30 p-3 font-mono text-xs text-brass-300">
+          Preparing files...
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button
+            type="button"
+            id="confirm-github-publish-btn"
+            class="flex-1 py-2.5 px-4 rounded-lg bg-brass-400 hover:bg-brass-300 text-forest-950 font-semibold text-sm transition-colors cursor-pointer"
+          >
+            Publish Live Now
+          </button>
+          <button
+            type="button"
+            id="download-manifest-btn"
+            class="py-2.5 px-4 rounded-lg bg-forest-950 hover:bg-forest-800 text-brass-300 border border-brass-400/40 font-mono text-xs transition-colors cursor-pointer"
+            title="Download showcase-manifest.json for manual Git push"
+          >
+            Download JSON
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_CONFIG = {
-      rowId: "city-of-the-beasts-showcase-v1",
+      githubOwner: "Creation-Time-11",
+      githubRepo: "city-of-the-beasts-showcase",
+      githubBranch: "main",
       authorizedEditors: [
         { name: "ramil dulatre", displayName: "Ramil Dulatre", password: "HckersView123" },
         { name: "owner", displayName: "Site Owner", password: "OwnerView123" }
@@ -525,6 +628,28 @@
       { id: "valdemero", member: "Nathan Hanacho", name: "Padre Valdemero", category: "Indigenous & Spiritual", summary: "A missionary priest whose presence and history intersect with the mission and the forest.", photo: "media/valdemero.jpg" },
       { id: "karawaki", member: "John Louie Galera", name: "Karawaki", category: "Indigenous & Spiritual", summary: "A perceptive indigenous guide and translator who helps bridge worlds along the expedition.", photo: "media/karawaki.jpg" }
     ];
+
+    // Live Shared State (loaded for ALL viewers from showcase-manifest.json if published)
+    const SHARED_MANIFEST = {
+      coverImage: "media/cover.jpg",
+      storyVideo: "media/story.mp4",
+      castPhoto: "media/cast.jpg",
+      musicUrl: "media/music.mp3",
+      musicLabel: "media/music.mp3",
+      characters: {
+        alex: "media/alex.jpg",
+        nadia: "media/nadia.jpg",
+        joel: "media/joel.jpg",
+        walimai: "media/walimai.jpg",
+        ariosto: "media/ariosto.jpg",
+        omayra: "media/omayra.jpg",
+        valdemero: "media/valdemero.jpg",
+        karawaki: "media/karawaki.jpg"
+      }
+    };
+
+    // Pending file uploads queued by the editor to publish to GitHub
+    const pendingRepoFiles = {};
 
     // IndexedDB Persistence Helper for Editor Previews
     const MEDIA_DB_NAME = "CityOfTheBeastsMediaDB";
@@ -602,12 +727,15 @@
     const exitToCoverBtn = document.getElementById("exit-to-cover-btn");
     const homepageCastPhotoUpload = document.getElementById("homepage-cast-photo-upload");
     const homepageCastPhotoLabel = document.getElementById("homepage-cast-photo-label");
+    const homepageCastPhotoUrlBtn = document.getElementById("homepage-cast-photo-url-btn");
     const homepageCastPhotoImg = document.getElementById("homepage-cast-photo-img");
     const homepageCastPlaceholder = document.getElementById("homepage-cast-placeholder");
     const coverImageUpload = document.getElementById("cover-image-upload");
     const coverImageUploadLabel = document.getElementById("cover-image-upload-label");
+    const coverImageUrlBtn = document.getElementById("cover-image-url-btn");
     const coverVideoUpload = document.getElementById("cover-video-upload");
     const coverVideoUploadLabel = document.getElementById("cover-video-upload-label");
+    const coverVideoUrlBtn = document.getElementById("cover-video-url-btn");
     const editorMusicControls = document.getElementById("editor-music-controls");
     const customMusicUrlInput = document.getElementById("custom-music-url-input");
     const applyMusicUrlBtn = document.getElementById("apply-music-url-btn");
@@ -616,6 +744,19 @@
     const musicTrackStatus = document.getElementById("music-track-status");
     const groupMembersModal = document.getElementById("group-members-modal");
     const closeMembersModalBtn = document.getElementById("close-members-modal-btn");
+    const mediaUrlModal = document.getElementById("media-url-modal");
+    const mediaUrlModalTitle = document.getElementById("media-url-modal-title");
+    const mediaUrlModalInput = document.getElementById("media-url-modal-input");
+    const mediaUrlModalForm = document.getElementById("media-url-modal-form");
+    const closeMediaUrlModalBtn = document.getElementById("close-media-url-modal-btn");
+    const publishLiveModal = document.getElementById("publish-live-modal");
+    const closePublishModalBtn = document.getElementById("close-publish-modal-btn");
+    const githubPatInput = document.getElementById("github-pat-input");
+    const confirmGithubPublishBtn = document.getElementById("confirm-github-publish-btn");
+    const downloadManifestBtn = document.getElementById("download-manifest-btn");
+    const publishProgressBox = document.getElementById("publish-progress-box");
+
+    let activeUrlTarget = null;
 
     function navigateToSection(sectionName) {
       const targetId = `section-${sectionName}`;
@@ -657,9 +798,12 @@
         if (editorAuthBtn) editorAuthBtn.innerHTML = "<span>Sign Out</span>";
         publishCloudBtn?.classList.remove("hidden");
         homepageCastPhotoLabel?.classList.remove("hidden");
+        homepageCastPhotoUrlBtn?.classList.remove("hidden");
         if (homepageCastPhotoUpload) homepageCastPhotoUpload.disabled = false;
         coverImageUploadLabel?.classList.remove("hidden");
+        coverImageUrlBtn?.classList.remove("hidden");
         coverVideoUploadLabel?.classList.remove("hidden");
+        coverVideoUrlBtn?.classList.remove("hidden");
         if (coverImageUpload) coverImageUpload.disabled = false;
         if (coverVideoUpload) coverVideoUpload.disabled = false;
         editorMusicControls?.classList.remove("hidden");
@@ -673,9 +817,12 @@
         if (editorAuthBtn) editorAuthBtn.innerHTML = "<span>Editor Sign In</span>";
         publishCloudBtn?.classList.add("hidden");
         homepageCastPhotoLabel?.classList.add("hidden");
+        homepageCastPhotoUrlBtn?.classList.add("hidden");
         if (homepageCastPhotoUpload) homepageCastPhotoUpload.disabled = true;
         coverImageUploadLabel?.classList.add("hidden");
+        coverImageUrlBtn?.classList.add("hidden");
         coverVideoUploadLabel?.classList.add("hidden");
+        coverVideoUrlBtn?.classList.add("hidden");
         if (coverImageUpload) coverImageUpload.disabled = true;
         if (coverVideoUpload) coverVideoUpload.disabled = true;
         editorMusicControls?.classList.add("hidden");
@@ -726,19 +873,37 @@
               ${
                 isAuthorizedEditor
                   ? `
-                    <label
-                      for="char-photo-upload-${c.id}"
-                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forest-950 hover:bg-forest-800 text-brass-300 border border-brass-400/40 font-mono text-[11px] cursor-pointer transition-colors"
-                    >
-                      <span>Upload Photo</span>
-                    </label>
-                    <input type="file" id="char-photo-upload-${c.id}" data-char-id="${c.id}" accept="image/*" class="char-photo-input hidden" />
+                    <div class="flex items-center gap-1">
+                      <button
+                        type="button"
+                        data-char-url-id="${c.id}"
+                        class="char-url-btn inline-flex items-center gap-1 px-2 py-1 rounded-md bg-forest-950 hover:bg-forest-800 text-brass-300 border border-brass-400/40 font-mono text-[10px] cursor-pointer transition-colors"
+                      >
+                        URL
+                      </button>
+                      <label
+                        for="char-photo-upload-${c.id}"
+                        class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-forest-950 hover:bg-forest-800 text-parchment-100 border border-brass-400/40 font-mono text-[10px] cursor-pointer transition-colors"
+                      >
+                        <span>Upload</span>
+                      </label>
+                      <input type="file" id="char-photo-upload-${c.id}" data-char-id="${c.id}" accept="image/*" class="char-photo-input hidden" />
+                    </div>
                   `
                   : ""
               }
             </div>
           </article>
         `).join("");
+
+        grid.querySelectorAll(".char-url-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const charId = btn.dataset.charUrlId;
+            const targetChar = CAST_MEMBERS.find((item) => item.id === charId);
+            if (!targetChar) return;
+            openMediaUrlModal(`Image URL for ${targetChar.name}`, { type: "character", id: charId }, targetChar.photo.startsWith("http") ? targetChar.photo : "");
+          });
+        });
 
         grid.querySelectorAll(".char-photo-input").forEach((input) => {
           input.addEventListener("change", (e) => {
@@ -751,13 +916,18 @@
             const file = e.target.files?.[0];
             const targetChar = CAST_MEMBERS.find((item) => item.id === charId);
             if (!file || !targetChar) return;
+            const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+            const repoPath = `media/${targetChar.id}.${ext}`;
+            pendingRepoFiles[repoPath] = file;
+            SHARED_MANIFEST.characters[targetChar.id] = repoPath;
+
             const reader = new FileReader();
             reader.onload = async () => {
               if (typeof reader.result === "string") {
                 targetChar.photo = reader.result;
                 await savePersistedAsset(`char_photo_${targetChar.id}`, reader.result);
                 renderRosterAndCards();
-                showToast(`Preview saved locally. Put media/${targetChar.id}.jpg on GitHub for all viewers.`);
+                showToast(`Queued ${repoPath} — click "Publish Live" so all viewers see it!`);
               }
             };
             reader.readAsDataURL(file);
@@ -822,7 +992,85 @@
         showToast("Only authorized editors can publish updates");
         return;
       }
-      showToast("Put media files in media/ folder & push to GitHub so every viewer sees them!");
+      const savedToken = localStorage.getItem("cotb_github_pat") || "";
+      if (githubPatInput && savedToken) githubPatInput.value = savedToken;
+      publishProgressBox?.classList.add("hidden");
+      publishLiveModal?.classList.remove("hidden");
+    });
+
+    closePublishModalBtn?.addEventListener("click", () => {
+      publishLiveModal?.classList.add("hidden");
+    });
+
+    function openMediaUrlModal(title, targetObj, currentVal = "") {
+      activeUrlTarget = targetObj;
+      if (mediaUrlModalTitle) mediaUrlModalTitle.textContent = title;
+      if (mediaUrlModalInput) mediaUrlModalInput.value = currentVal;
+      mediaUrlModal?.classList.remove("hidden");
+      mediaUrlModalInput?.focus();
+    }
+
+    closeMediaUrlModalBtn?.addEventListener("click", () => {
+      mediaUrlModal?.classList.add("hidden");
+    });
+
+    coverImageUrlBtn?.addEventListener("click", () => {
+      openMediaUrlModal("Cover Artwork Image URL", { type: "coverImage" }, SHARED_MANIFEST.coverImage.startsWith("http") ? SHARED_MANIFEST.coverImage : "");
+    });
+
+    coverVideoUrlBtn?.addEventListener("click", () => {
+      openMediaUrlModal("Story Video URL (MP4 / WebM)", { type: "storyVideo" }, SHARED_MANIFEST.storyVideo.startsWith("http") ? SHARED_MANIFEST.storyVideo : "");
+    });
+
+    homepageCastPhotoUrlBtn?.addEventListener("click", () => {
+      openMediaUrlModal("Group / Cast Photo URL", { type: "castPhoto" }, SHARED_MANIFEST.castPhoto.startsWith("http") ? SHARED_MANIFEST.castPhoto : "");
+    });
+
+    mediaUrlModalForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAuthorizedEditor || !activeUrlTarget) return;
+      const url = (mediaUrlModalInput?.value || "").trim();
+      if (!url) return;
+
+      if (activeUrlTarget.type === "coverImage") {
+        SHARED_MANIFEST.coverImage = url;
+        delete pendingRepoFiles[Object.keys(pendingRepoFiles).find((k) => k.startsWith("media/cover.")) || ""];
+        const artworkContainer = document.getElementById("cover-artwork-container");
+        if (artworkContainer) {
+          artworkContainer.innerHTML = `<img src="${url}" alt="Custom Cover Art" class="w-full h-full object-cover" />`;
+        }
+        await savePersistedAsset("cover_artwork_image", url);
+      } else if (activeUrlTarget.type === "storyVideo") {
+        SHARED_MANIFEST.storyVideo = url;
+        delete pendingRepoFiles[Object.keys(pendingRepoFiles).find((k) => k.startsWith("media/story.")) || ""];
+        if (coverLocalVideo) {
+          coverLocalVideo.src = url;
+          coverLocalVideo.classList.remove("hidden");
+          coverCanvas?.classList.add("hidden");
+          coverLocalVideo.play().catch(() => {});
+        }
+        await savePersistedAsset("cover_story_video_url", url);
+      } else if (activeUrlTarget.type === "castPhoto") {
+        SHARED_MANIFEST.castPhoto = url;
+        delete pendingRepoFiles[Object.keys(pendingRepoFiles).find((k) => k.startsWith("media/cast.")) || ""];
+        if (homepageCastPhotoImg) {
+          homepageCastPhotoImg.src = url;
+          homepageCastPhotoImg.classList.remove("hidden");
+          homepageCastPlaceholder?.classList.add("hidden");
+        }
+        await savePersistedAsset("homepage_cast_photo", url);
+      } else if (activeUrlTarget.type === "character" && activeUrlTarget.id) {
+        const targetChar = CAST_MEMBERS.find((c) => c.id === activeUrlTarget.id);
+        if (targetChar) {
+          targetChar.photo = url;
+          SHARED_MANIFEST.characters[targetChar.id] = url;
+          await savePersistedAsset(`char_photo_${targetChar.id}`, url);
+          renderRosterAndCards();
+        }
+      }
+
+      mediaUrlModal?.classList.add("hidden");
+      showToast('URL applied! Click "Publish Live" to save for all viewers.');
     });
 
     document.querySelectorAll("[data-nav]").forEach((btn) => {
@@ -864,6 +1112,11 @@
       }
       const file = e.target.files?.[0];
       if (!file || !homepageCastPhotoImg) return;
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+      const repoPath = `media/cast.${ext}`;
+      pendingRepoFiles[repoPath] = file;
+      SHARED_MANIFEST.castPhoto = repoPath;
+
       const reader = new FileReader();
       reader.onload = async () => {
         if (typeof reader.result === "string") {
@@ -871,7 +1124,7 @@
           homepageCastPhotoImg.classList.remove("hidden");
           homepageCastPlaceholder?.classList.add("hidden");
           await savePersistedAsset("homepage_cast_photo", reader.result);
-          showToast("Preview saved locally. Put media/cast.jpg on GitHub for all viewers.");
+          showToast('Queued Group / Cast photo — click "Publish Live" for all viewers!');
         }
       };
       reader.readAsDataURL(file);
@@ -886,12 +1139,17 @@
       const file = e.target.files?.[0];
       const artworkContainer = document.getElementById("cover-artwork-container");
       if (!file || !artworkContainer) return;
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+      const repoPath = `media/cover.${ext}`;
+      pendingRepoFiles[repoPath] = file;
+      SHARED_MANIFEST.coverImage = repoPath;
+
       const reader = new FileReader();
       reader.onload = async () => {
         if (typeof reader.result === "string") {
           artworkContainer.innerHTML = `<img src="${reader.result}" alt="Custom Cover Art" class="w-full h-full object-cover" />`;
           await savePersistedAsset("cover_artwork_image", reader.result);
-          showToast("Preview saved locally. Put media/cover.jpg on GitHub for all viewers.");
+          showToast('Queued Cover Image — click "Publish Live" for all viewers!');
         }
       };
       reader.readAsDataURL(file);
@@ -927,13 +1185,18 @@
       }
       const file = e.target.files?.[0];
       if (!file || !coverLocalVideo) return;
+      const ext = (file.name.split(".").pop() || "mp4").toLowerCase();
+      const repoPath = `media/story.${ext}`;
+      pendingRepoFiles[repoPath] = file;
+      SHARED_MANIFEST.storyVideo = repoPath;
+
       const url = URL.createObjectURL(file);
       coverLocalVideo.src = url;
       coverLocalVideo.classList.remove("hidden");
       coverCanvas?.classList.add("hidden");
       coverLocalVideo.play().catch(() => {});
       await savePersistedAsset("cover_story_video_blob", file);
-      showToast("Preview saved locally. Put media/story.mp4 on GitHub for all viewers.");
+      showToast('Queued Story Video — click "Publish Live" for all viewers!');
     });
 
     function drawCoverCanvas() {
@@ -1049,6 +1312,8 @@
         showToast("Please enter an audio URL first");
         return;
       }
+      SHARED_MANIFEST.musicUrl = url;
+      SHARED_MANIFEST.musicLabel = url;
       await setCustomAudioSource(url, url, { type: "url", url, label: url });
     });
 
@@ -1060,6 +1325,12 @@
       }
       const file = e.target.files?.[0];
       if (!file) return;
+      const ext = (file.name.split(".").pop() || "mp3").toLowerCase();
+      const repoPath = `media/music.${ext}`;
+      pendingRepoFiles[repoPath] = file;
+      SHARED_MANIFEST.musicUrl = repoPath;
+      SHARED_MANIFEST.musicLabel = file.name;
+
       const objectUrl = URL.createObjectURL(file);
       await setCustomAudioSource(objectUrl, file.name, { type: "blob", blob: file, label: file.name });
       e.target.value = "";
@@ -1074,6 +1345,8 @@
       await stopAllMusic();
       hasSharedOrCustomAudio = false;
       customAudioSourceLabel = "";
+      SHARED_MANIFEST.musicUrl = "";
+      SHARED_MANIFEST.musicLabel = "";
       if (customMusicUrlInput) customMusicUrlInput.value = "";
       await deletePersistedAsset("custom_music_track");
       updateTrackStatusText();
@@ -1134,6 +1407,174 @@
     document.getElementById("cover-music-toggle-btn")?.addEventListener("click", toggleAmbientMusic);
     document.getElementById("nav-music-toggle-btn")?.addEventListener("click", toggleAmbientMusic);
 
+    // GitHub Direct Publish Helper (Uploads queued files & updates showcase-manifest.json for all viewers)
+    function fileToBase64Content(fileOrBlob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const base64 = result.includes(",") ? result.split(",")[1] : result;
+          resolve(base64);
+        };
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(fileOrBlob);
+      });
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    async function uploadFileToGitHubRepo(token, repoPath, base64Content, commitMessage) {
+      const apiUrl = `https://api.github.com/repos/${SUPABASE_CONFIG.githubOwner}/${SUPABASE_CONFIG.githubRepo}/contents/${repoPath}`;
+      let existingSha = undefined;
+
+      const checkRes = await fetch(`${apiUrl}?ref=${SUPABASE_CONFIG.githubBranch}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json"
+        }
+      });
+      if (checkRes.ok) {
+        const existingData = await checkRes.json();
+        existingSha = existingData.sha;
+      }
+
+      const bodyPayload = {
+        message: commitMessage,
+        content: base64Content,
+        branch: SUPABASE_CONFIG.githubBranch
+      };
+      if (existingSha) bodyPayload.sha = existingSha;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(bodyPayload)
+      });
+
+      if (!putRes.ok) {
+        const errInfo = await putRes.json().catch(() => ({}));
+        throw new Error(errInfo.message || `GitHub upload failed (${putRes.status})`);
+      }
+    }
+
+    confirmGithubPublishBtn?.addEventListener("click", async () => {
+      if (!isAuthorizedEditor) return;
+      const token = (githubPatInput?.value || "").trim();
+      if (!token) {
+        showToast("Please paste your GitHub Personal Access Token first");
+        return;
+      }
+      localStorage.setItem("cotb_github_pat", token);
+
+      if (publishProgressBox) {
+        publishProgressBox.classList.remove("hidden");
+        publishProgressBox.textContent = "Uploading media files to GitHub...";
+      }
+      confirmGithubPublishBtn.disabled = true;
+
+      try {
+        const entries = Object.entries(pendingRepoFiles);
+        for (let i = 0; i < entries.length; i++) {
+          const [repoPath, fileObj] = entries[i];
+          if (publishProgressBox) {
+            publishProgressBox.textContent = `Uploading (${i + 1}/${entries.length}): ${repoPath}...`;
+          }
+          const base64Data = await fileToBase64Content(fileObj);
+          await uploadFileToGitHubRepo(token, repoPath, base64Data, `Upload ${repoPath} via Showcase Editor`);
+          delete pendingRepoFiles[repoPath];
+        }
+
+        if (publishProgressBox) {
+          publishProgressBox.textContent = "Updating showcase-manifest.json for all viewers...";
+        }
+        const manifestJson = JSON.stringify(SHARED_MANIFEST, null, 2);
+        await uploadFileToGitHubRepo(
+          token,
+          "showcase-manifest.json",
+          utf8ToBase64(manifestJson),
+          "Update showcase-manifest.json via Showcase Editor"
+        );
+
+        if (publishProgressBox) {
+          publishProgressBox.textContent = "Published! Viewers will see updates in ~1 minute after GitHub Pages rebuilds.";
+        }
+        showToast("Published live to GitHub for all viewers!");
+      } catch (err) {
+        if (publishProgressBox) {
+          publishProgressBox.textContent = `Error: ${err.message}`;
+        }
+        showToast("Publish failed — check token permissions");
+      } finally {
+        confirmGithubPublishBtn.disabled = false;
+      }
+    });
+
+    downloadManifestBtn?.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(SHARED_MANIFEST, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "showcase-manifest.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded showcase-manifest.json");
+    });
+
+    // Load Shared Live Manifest for ALL Viewers (from GitHub Pages)
+    async function loadSharedManifestForViewers() {
+      try {
+        const res = await fetch(`showcase-manifest.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+
+        if (data.coverImage) {
+          SHARED_MANIFEST.coverImage = data.coverImage;
+          const sharedCoverImg = document.getElementById("shared-cover-img");
+          if (sharedCoverImg) sharedCoverImg.src = data.coverImage;
+        }
+        if (data.storyVideo && coverLocalVideo) {
+          SHARED_MANIFEST.storyVideo = data.storyVideo;
+          coverLocalVideo.src = data.storyVideo;
+          coverLocalVideo.classList.remove("hidden");
+          coverCanvas?.classList.add("hidden");
+        }
+        if (data.castPhoto && homepageCastPhotoImg) {
+          SHARED_MANIFEST.castPhoto = data.castPhoto;
+          homepageCastPhotoImg.src = data.castPhoto;
+        }
+        if (typeof data.musicUrl === "string") {
+          SHARED_MANIFEST.musicUrl = data.musicUrl;
+          SHARED_MANIFEST.musicLabel = data.musicLabel || data.musicUrl;
+          if (data.musicUrl) {
+            await applyAudioSourceInternal(data.musicUrl, data.musicLabel || data.musicUrl);
+          } else {
+            hasSharedOrCustomAudio = false;
+            customAudioSourceLabel = "";
+            updateTrackStatusText();
+          }
+        }
+        if (data.characters && typeof data.characters === "object") {
+          for (const member of CAST_MEMBERS) {
+            if (data.characters[member.id]) {
+              member.photo = data.characters[member.id];
+              SHARED_MANIFEST.characters[member.id] = data.characters[member.id];
+            }
+          }
+          renderRosterAndCards();
+        }
+      } catch (err) {}
+    }
+
     // Restore Editor-Uploaded Media on This Device (if any)
     async function restorePersistedMedia() {
       const savedCoverArt = await getPersistedAsset("cover_artwork_image");
@@ -1149,8 +1590,14 @@
         homepageCastPlaceholder?.classList.add("hidden");
       }
 
+      const savedVideoUrl = await getPersistedAsset("cover_story_video_url");
       const savedVideoBlob = await getPersistedAsset("cover_story_video_blob");
-      if (savedVideoBlob instanceof Blob && coverLocalVideo) {
+      if (typeof savedVideoUrl === "string" && coverLocalVideo) {
+        coverLocalVideo.src = savedVideoUrl;
+        coverLocalVideo.classList.remove("hidden");
+        coverCanvas?.classList.add("hidden");
+        coverLocalVideo.play().catch(() => {});
+      } else if (savedVideoBlob instanceof Blob && coverLocalVideo) {
         coverLocalVideo.src = URL.createObjectURL(savedVideoBlob);
         coverLocalVideo.classList.remove("hidden");
         coverCanvas?.classList.add("hidden");
@@ -1179,7 +1626,9 @@
     updateEditorPermissionUI();
     updateVideoMuteUI();
     renderRosterAndCards();
-    restorePersistedMedia();
+    loadSharedManifestForViewers().then(() => {
+      restorePersistedMedia();
+    });
   </script>
 </body>
 </html>
