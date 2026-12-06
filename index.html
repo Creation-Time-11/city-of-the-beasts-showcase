@@ -96,7 +96,14 @@
         <div class="w-full relative bg-forest-950 border-b border-brass-400/30 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
           <div class="relative flex items-center justify-center border-b md:border-b-0 md:border-r border-brass-400/25 overflow-hidden h-[340px] sm:h-[440px] lg:h-[520px]">
             <div id="cover-artwork-container" class="w-full h-full flex items-center justify-center">
-              <svg viewBox="0 0 600 680" preserveAspectRatio="xMidYMid slice" class="w-full h-full block select-none">
+              <img
+                id="shared-cover-img"
+                src="media/cover.jpg"
+                alt="City of the Beasts Cover Art"
+                class="w-full h-full object-cover"
+                onerror="this.classList.add('hidden'); document.getElementById('default-cover-svg').classList.remove('hidden');"
+              />
+              <svg id="default-cover-svg" viewBox="0 0 600 680" preserveAspectRatio="xMidYMid slice" class="hidden w-full h-full block select-none">
                 <defs>
                   <linearGradient id="amazonSky" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stop-color="#05110c" />
@@ -147,8 +154,8 @@
               Story Video
             </div>
             <div class="relative w-full flex-1 min-h-0 flex items-center justify-center bg-forest-950 overflow-hidden">
-              <canvas id="cover-story-canvas" class="w-full h-full block"></canvas>
-              <video id="cover-local-video" class="hidden w-full h-full object-cover" loop muted playsinline></video>
+              <canvas id="cover-story-canvas" class="hidden w-full h-full block"></canvas>
+              <video id="cover-local-video" src="media/story.mp4" class="w-full h-full object-cover" autoplay loop muted playsinline></video>
             </div>
             <div class="p-2.5 bg-forest-950 border-t border-brass-400/25 flex items-center justify-between gap-2 shrink-0">
               <label id="cover-video-upload-label" for="cover-video-upload" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forest-900 hover:bg-forest-800 text-parchment-100 border border-brass-400/40 text-[11px] font-mono cursor-pointer transition-colors">
@@ -228,7 +235,7 @@
             <div id="editor-music-controls" class="hidden rounded-xl bg-forest-950/90 border border-brass-400/35 p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div class="space-y-0.5">
                 <p class="font-mono text-[10px] uppercase tracking-widest text-brass-400">Editor Audio Track</p>
-                <p id="music-track-status" class="font-mono text-xs text-parchment-200/90">Current: Built-in Amazonian Synth</p>
+                <p id="music-track-status" class="font-mono text-xs text-parchment-200/90">Current: media/music.mp3 (or Built-in Synth)</p>
               </div>
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1 lg:max-w-2xl">
                 <input
@@ -301,7 +308,7 @@
           type="button"
           id="publish-cloud-btn"
           class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brass-400 hover:bg-brass-300 text-forest-950 font-semibold text-xs transition-colors cursor-pointer shadow-sm"
-          title="Save Showcase Media Locally"
+          title="Media Guide for All Viewers"
         >
           <span>Publish</span>
         </button>
@@ -387,20 +394,18 @@
         </div>
 
         <div id="homepage-cast-photo-frame" class="relative w-full h-56 sm:h-72 rounded-xl overflow-hidden bg-forest-900 border border-brass-400/25 flex items-center justify-center">
-          <div id="homepage-cast-placeholder" class="text-center p-6 space-y-2">
+          <div id="homepage-cast-placeholder" class="hidden text-center p-6 space-y-2">
             <p class="font-display text-base sm:text-lg font-bold text-brass-300">Group 7 — City of the Beasts Cast</p>
             <p class="font-serif text-xs sm:text-sm text-parchment-200/80 max-w-xl mx-auto">
               Ramil Dulatre · Nickaela Del Rosario · Jomar Ulalan · Raniel Aspillaga · Marcelito Gabay · Franchesca Nimes · Nathan Hanacho · John Louie Galera
             </p>
-            <p class="font-mono text-[11px] text-parchment-200/60">
-              Sign in as an authorized editor to insert a custom Group / Cast photo on the homepage.
-            </p>
           </div>
           <img
             id="homepage-cast-photo-img"
-            src=""
+            src="media/cast.jpg"
             alt="Group 7 Cast Photo"
-            class="hidden w-full h-full object-cover"
+            class="w-full h-full object-cover"
+            onerror="this.classList.add('hidden'); document.getElementById('homepage-cast-placeholder').classList.remove('hidden');"
           />
         </div>
       </div>
@@ -511,17 +516,17 @@
     };
 
     const CAST_MEMBERS = [
-      { id: "alex", member: "Ramil Dulatre", name: "Alexander Cold (Alex)", category: "Main Protagonists", summary: "A fifteen-year-old boy who discovers his Jaguar spirit totem deep in the Amazon.", photo: "" },
-      { id: "nadia", member: "Nickaela Del Rosario", name: "Nadia Santos (Nadia)", category: "Main Protagonists", summary: "A resourceful twelve-year-old girl raised in the rainforest whose spirit animal is the Eagle.", photo: "" },
-      { id: "joel", member: "Jomar Ulalan", name: "Joel Gonzalez (Joel)", category: "Expedition Team", summary: "The expedition photographer whose lens captures both the wonders and dangers of the rainforest.", photo: "" },
-      { id: "walimai", member: "Raniel Aspillaga", name: "Walimai", category: "Indigenous & Spiritual", summary: "A mystical shaman and guardian who guides Alexander and Nadia into the sacred realm.", photo: "" },
-      { id: "ariosto", member: "Marcelito Gabay", name: "Captain Ariosto", category: "Expedition Team", summary: "A figure tied to the expedition and the conflicts surrounding the rainforest and its people.", photo: "" },
-      { id: "omayra", member: "Franchesca Nimes", name: "Dr. Omayra Torres", category: "Expedition Team", summary: "An anthropologist connected to the expedition who studies the indigenous tribes of the Amazon.", photo: "" },
-      { id: "valdemero", member: "Nathan Hanacho", name: "Padre Valdemero", category: "Indigenous & Spiritual", summary: "A missionary priest whose presence and history intersect with the mission and the forest.", photo: "" },
-      { id: "karawaki", member: "John Louie Galera", name: "Karawaki", category: "Indigenous & Spiritual", summary: "A perceptive indigenous guide and translator who helps bridge worlds along the expedition.", photo: "" }
+      { id: "alex", member: "Ramil Dulatre", name: "Alexander Cold (Alex)", category: "Main Protagonists", summary: "A fifteen-year-old boy who discovers his Jaguar spirit totem deep in the Amazon.", photo: "media/alex.jpg" },
+      { id: "nadia", member: "Nickaela Del Rosario", name: "Nadia Santos (Nadia)", category: "Main Protagonists", summary: "A resourceful twelve-year-old girl raised in the rainforest whose spirit animal is the Eagle.", photo: "media/nadia.jpg" },
+      { id: "joel", member: "Jomar Ulalan", name: "Joel Gonzalez (Joel)", category: "Expedition Team", summary: "The expedition photographer whose lens captures both the wonders and dangers of the rainforest.", photo: "media/joel.jpg" },
+      { id: "walimai", member: "Raniel Aspillaga", name: "Walimai", category: "Indigenous & Spiritual", summary: "A mystical shaman and guardian who guides Alexander and Nadia into the sacred realm.", photo: "media/walimai.jpg" },
+      { id: "ariosto", member: "Marcelito Gabay", name: "Captain Ariosto", category: "Expedition Team", summary: "A figure tied to the expedition and the conflicts surrounding the rainforest and its people.", photo: "media/ariosto.jpg" },
+      { id: "omayra", member: "Franchesca Nimes", name: "Dr. Omayra Torres", category: "Expedition Team", summary: "An anthropologist connected to the expedition who studies the indigenous tribes of the Amazon.", photo: "media/omayra.jpg" },
+      { id: "valdemero", member: "Nathan Hanacho", name: "Padre Valdemero", category: "Indigenous & Spiritual", summary: "A missionary priest whose presence and history intersect with the mission and the forest.", photo: "media/valdemero.jpg" },
+      { id: "karawaki", member: "John Louie Galera", name: "Karawaki", category: "Indigenous & Spiritual", summary: "A perceptive indigenous guide and translator who helps bridge worlds along the expedition.", photo: "media/karawaki.jpg" }
     ];
 
-    // IndexedDB Persistence Helper so images, videos, and audio stay saved across reloads
+    // IndexedDB Persistence Helper for Editor Previews
     const MEDIA_DB_NAME = "CityOfTheBeastsMediaDB";
     const MEDIA_STORE_NAME = "mediaAssets";
 
@@ -548,9 +553,7 @@
           tx.oncomplete = () => resolve(true);
           tx.onerror = () => reject(tx.error);
         });
-      } catch (err) {
-        console.warn("Unable to save media asset:", err);
-      }
+      } catch (err) {}
     }
 
     async function getPersistedAsset(key) {
@@ -644,7 +647,7 @@
       toast.className = "px-4 py-2.5 rounded-lg bg-forest-900 text-parchment-100 border border-brass-400/50 text-xs font-mono shadow-xl";
       toast.textContent = message;
       container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3000);
+      setTimeout(() => toast.remove(), 3500);
     }
 
     function updateEditorPermissionUI() {
@@ -704,11 +707,13 @@
           <article class="rounded-xl bg-forest-900/90 border border-brass-400/30 p-5 flex flex-col justify-between space-y-4 shadow-lg">
             <div class="space-y-3">
               <div class="relative w-full h-40 rounded-lg overflow-hidden bg-forest-950 border border-brass-400/20 flex items-center justify-center">
-                ${
-                  c.photo
-                    ? `<img src="${c.photo}" alt="${c.name}" class="w-full h-full object-cover" />`
-                    : `<span class="font-mono text-xs uppercase tracking-wider text-brass-300/70">${c.name}</span>`
-                }
+                <img
+                  src="${c.photo}"
+                  alt="${c.name}"
+                  class="w-full h-full object-cover"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <span class="hidden font-mono text-xs uppercase tracking-wider text-brass-300/70 px-3 text-center">${c.name}</span>
               </div>
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-950 border border-brass-400/30 font-mono text-[10px] uppercase tracking-wider text-brass-300">
                 ${c.category}
@@ -752,7 +757,7 @@
                 targetChar.photo = reader.result;
                 await savePersistedAsset(`char_photo_${targetChar.id}`, reader.result);
                 renderRosterAndCards();
-                showToast(`Saved photo for ${targetChar.name}`);
+                showToast(`Preview saved locally. Put media/${targetChar.id}.jpg on GitHub for all viewers.`);
               }
             };
             reader.readAsDataURL(file);
@@ -817,7 +822,7 @@
         showToast("Only authorized editors can publish updates");
         return;
       }
-      showToast("All uploaded photos, videos, and music are saved in this browser");
+      showToast("Put media files in media/ folder & push to GitHub so every viewer sees them!");
     });
 
     document.querySelectorAll("[data-nav]").forEach((btn) => {
@@ -866,7 +871,7 @@
           homepageCastPhotoImg.classList.remove("hidden");
           homepageCastPlaceholder?.classList.add("hidden");
           await savePersistedAsset("homepage_cast_photo", reader.result);
-          showToast(`Saved Group / Cast photo: ${file.name}`);
+          showToast("Preview saved locally. Put media/cast.jpg on GitHub for all viewers.");
         }
       };
       reader.readAsDataURL(file);
@@ -886,17 +891,23 @@
         if (typeof reader.result === "string") {
           artworkContainer.innerHTML = `<img src="${reader.result}" alt="Custom Cover Art" class="w-full h-full object-cover" />`;
           await savePersistedAsset("cover_artwork_image", reader.result);
-          showToast(`Saved cover artwork: ${file.name}`);
+          showToast("Preview saved locally. Put media/cover.jpg on GitHub for all viewers.");
         }
       };
       reader.readAsDataURL(file);
     });
 
-    // Cover Video Canvas & Mute Toggle
+    // Cover Video Canvas & Mute Toggle (falls back to animated canvas if media/story.mp4 is missing)
     const coverCanvas = document.getElementById("cover-story-canvas");
     const coverLocalVideo = document.getElementById("cover-local-video");
     const coverVideoMuteBtn = document.getElementById("cover-video-mute-btn");
     const videoMuteLabel = document.getElementById("video-mute-label");
+
+    coverLocalVideo?.addEventListener("error", () => {
+      coverLocalVideo.classList.add("hidden");
+      coverCanvas?.classList.remove("hidden");
+      requestAnimationFrame(drawCoverCanvas);
+    });
 
     function updateVideoMuteUI() {
       if (coverLocalVideo) coverLocalVideo.muted = isVideoMuted;
@@ -922,7 +933,7 @@
       coverCanvas?.classList.add("hidden");
       coverLocalVideo.play().catch(() => {});
       await savePersistedAsset("cover_story_video_blob", file);
-      showToast(`Saved video: ${file.name}`);
+      showToast("Preview saved locally. Put media/story.mp4 on GitHub for all viewers.");
     });
 
     function drawCoverCanvas() {
@@ -952,11 +963,19 @@
       requestAnimationFrame(drawCoverCanvas);
     }
 
-    // Ambient Music Toggle via Tone.js or Custom Audio Track
+    // Ambient Music Toggle via media/music.mp3, Custom Audio, or Built-in Tone.js Synth
     let ambientSynth = null;
     let ambientLoop = null;
-    let customAudioPlayer = null;
-    let customAudioSourceLabel = "";
+    let customAudioPlayer = new Audio("media/music.mp3");
+    customAudioPlayer.loop = true;
+    let hasSharedOrCustomAudio = true;
+    let customAudioSourceLabel = "media/music.mp3";
+
+    customAudioPlayer.addEventListener("error", () => {
+      hasSharedOrCustomAudio = false;
+      customAudioSourceLabel = "";
+      updateTrackStatusText();
+    });
 
     function updateMusicLabels() {
       document.querySelectorAll(".music-label-slot").forEach((el) => {
@@ -966,7 +985,7 @@
 
     function updateTrackStatusText() {
       if (!musicTrackStatus) return;
-      musicTrackStatus.textContent = customAudioPlayer && customAudioSourceLabel
+      musicTrackStatus.textContent = hasSharedOrCustomAudio && customAudioSourceLabel
         ? `Current: ${customAudioSourceLabel}`
         : "Current: Built-in Amazonian Synth";
     }
@@ -989,6 +1008,7 @@
         customAudioPlayer = new Audio();
         customAudioPlayer.loop = true;
       }
+      hasSharedOrCustomAudio = true;
       customAudioPlayer.src = sourceUrl;
       customAudioSourceLabel = labelText;
       updateTrackStatusText();
@@ -1016,7 +1036,7 @@
           showToast("Loaded track; tap Music button to play");
         }
       }
-      showToast(`Saved music track: ${labelText}`);
+      showToast("Preview saved locally. Put media/music.mp3 on GitHub for all viewers.");
     }
 
     applyMusicUrlBtn?.addEventListener("click", async () => {
@@ -1052,10 +1072,7 @@
       }
       const wasPlaying = isMusicPlaying;
       await stopAllMusic();
-      if (customAudioPlayer) {
-        customAudioPlayer.removeAttribute("src");
-        customAudioPlayer.load();
-      }
+      hasSharedOrCustomAudio = false;
       customAudioSourceLabel = "";
       if (customMusicUrlInput) customMusicUrlInput.value = "";
       await deletePersistedAsset("custom_music_track");
@@ -1068,15 +1085,15 @@
 
     async function toggleAmbientMusic() {
       try {
-        if (customAudioPlayer && customAudioPlayer.src) {
+        if (hasSharedOrCustomAudio && customAudioPlayer && customAudioPlayer.src) {
           if (!isMusicPlaying) {
             await customAudioPlayer.play();
             isMusicPlaying = true;
-            showToast("Custom music playing");
+            showToast("Showcase music playing");
           } else {
             customAudioPlayer.pause();
             isMusicPlaying = false;
-            showToast("Custom music paused");
+            showToast("Showcase music paused");
           }
           updateMusicLabels();
           return;
@@ -1117,7 +1134,7 @@
     document.getElementById("cover-music-toggle-btn")?.addEventListener("click", toggleAmbientMusic);
     document.getElementById("nav-music-toggle-btn")?.addEventListener("click", toggleAmbientMusic);
 
-    // Restore Persisted Images, Video, and Audio on Page Load
+    // Restore Editor-Uploaded Media on This Device (if any)
     async function restorePersistedMedia() {
       const savedCoverArt = await getPersistedAsset("cover_artwork_image");
       const artworkContainer = document.getElementById("cover-artwork-container");
@@ -1163,7 +1180,6 @@
     updateVideoMuteUI();
     renderRosterAndCards();
     restorePersistedMedia();
-    requestAnimationFrame(drawCoverCanvas);
   </script>
 </body>
 </html>
