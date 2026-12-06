@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City of the Beasts — Forest Literary Showcase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: "#06140e",
+              900: "#0b1f16",
+              850: "#102a1e",
+              800: "#123524",
+              700: "#19442f",
+            },
+            myrtle: {
+              DEFAULT: "#21421E",
+              light: "#2d5929",
+              dark: "#152b13",
+            },
+            brass: {
+              300: "#ebd18d",
+              400: "#d4b16a",
+              500: "#c59f54",
+              600: "#9c7936",
+            },
+            moss: {
+              200: "#d7e4db",
+              300: "#b5cbbd",
+              800: "#1d3829",
+            },
+            parchment: {
+              100: "#f5efe2",
+              200: "#e9dec7",
+              300: "#d4c3a3",
+              900: "#1b1610",
+            },
+          },
+          fontFamily: {
+            display: ['"Cinzel"', "serif"],
+            serif: ['"Lora"', "serif"],
+            sans: ['"Inter"', "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #06140e;
+      color: #f5efe2;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(33, 66, 30, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(18, 53, 36, 0.5) 0%, transparent 50%);
+    }
+    @keyframes floatMist {
+      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.55; }
+      50% { transform: translateY(-6px) translateX(8px); opacity: 0.85; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.25); }
+    }
+    .animate-mist { animation: floatMist 7s ease-in-out infinite; }
+    .animate-firefly { animation: pulseGlow 4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-brass-400 selection:text-forest-950 overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Cover Page Gate -->
+  <section
+    id="cover-page-gate"
+    aria-label="Book Cover Page"
+    class="fixed inset-0 z-40 overflow-y-auto bg-forest-950/98 backdrop-blur-md transition-all duration-700 ease-out flex items-start justify-center p-3 sm:p-5 lg:p-6"
+  >
+    <div class="max-w-6xl w-full rounded-2xl bg-gradient-to-br from-forest-900/95 via-myrtle-dark/95 to-forest-950 border-2 border-brass-400/45 shadow-2xl overflow-hidden my-auto">
+      <div class="h-1.5 w-full bg-gradient-to-r from-forest-950 via-brass-400 to-forest-950"></div>
+
+      <div class="flex flex-col">
+        <!-- Top Media Row: Image & Video -->
+        <div class="w-full relative bg-forest-950 border-b border-brass-400/30 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+          <div class="relative flex items-center justify-center border-b md:border-b-0 md:border-r border-brass-400/25 overflow-hidden h-[340px] sm:h-[440px] lg:h-[520px]">
+            <div id="cover-artwork-container" class="w-full h-full flex items-center justify-center">
+              <svg viewBox="0 0 600 680" preserveAspectRatio="xMidYMid slice" class="w-full h-full block select-none">
+                <defs>
+                  <linearGradient id="amazonSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#05110c" />
+                    <stop offset="45%" stop-color="#0e2a1d" />
+                    <stop offset="100%" stop-color="#06140e" />
+                  </linearGradient>
+                  <linearGradient id="brassLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ebd18d" />
+                    <stop offset="50%" stop-color="#d4b16a" />
+                    <stop offset="100%" stop-color="#9c7936" />
+                  </linearGradient>
+                  <linearGradient id="sacredMist" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#d7e4db" stop-opacity="0" />
+                    <stop offset="100%" stop-color="#d7e4db" stop-opacity="0.24" />
+                  </linearGradient>
+                </defs>
+                <rect width="600" height="680" fill="url(#amazonSky)" />
+                <circle cx="300" cy="205" r="70" fill="#ebd18d" fill-opacity="0.16" stroke="#d4b16a" stroke-opacity="0.4" />
+                <g transform="translate(300, 175)" fill="url(#brassLeaf)" opacity="0.9">
+                  <path d="M0 -8 C-28 -38 -78 -48 -122 -26 C-88 -20 -58 -6 -34 10 C-18 6 -8 8 0 18 C8 8 18 6 34 10 C58 -6 88 -20 122 -26 C78 -48 28 -38 0 -8 Z" />
+                </g>
+                <g class="animate-mist">
+                  <ellipse cx="220" cy="365" rx="185" ry="28" fill="url(#sacredMist)" />
+                  <ellipse cx="410" cy="385" rx="175" ry="26" fill="url(#sacredMist)" />
+                </g>
+                <path d="M0 390 Q150 355 300 385 T600 375 L600 680 L0 680 Z" fill="#091a12" />
+                <g fill="#ebd18d">
+                  <circle cx="145" cy="310" r="2.5" class="animate-firefly" />
+                  <circle cx="455" cy="295" r="2.2" class="animate-firefly" />
+                  <circle cx="275" cy="430" r="2.8" class="animate-firefly" />
+                </g>
+                <rect x="18" y="18" width="564" height="644" rx="12" fill="none" stroke="url(#brassLeaf)" stroke-opacity="0.5" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-forest-950/90 border border-brass-400/40 text-[10px] font-mono uppercase tracking-wider text-brass-300">
+              Amazonia · Plate
+            </div>
+            <div class="absolute bottom-3 right-3">
+              <label id="cover-image-upload-label" for="cover-image-upload" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-forest-950/90 hover:bg-forest-900 text-parchment-100 border border-brass-400/45 text-[11px] font-mono cursor-pointer transition-colors">
+                <span id="cover-upload-label">Change Cover Art</span>
+              </label>
+              <input type="file" id="cover-image-upload" accept="image/*" class="hidden" disabled />
+            </div>
+          </div>
+
+          <div class="relative flex flex-col justify-between bg-forest-950/95 h-[340px] sm:h-[440px] lg:h-[520px] overflow-hidden">
+            <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-forest-950/90 border border-brass-400/40 text-[10px] font-mono uppercase tracking-wider text-brass-300 pointer-events-none">
+              Story Video
+            </div>
+            <div class="relative w-full flex-1 min-h-0 flex items-center justify-center bg-forest-950 overflow-hidden">
+              <canvas id="cover-story-canvas" class="w-full h-full block"></canvas>
+              <video id="cover-local-video" class="hidden w-full h-full object-cover" loop muted playsinline></video>
+            </div>
+            <div class="p-2.5 bg-forest-950 border-t border-brass-400/25 flex items-center justify-between gap-2 shrink-0">
+              <label id="cover-video-upload-label" for="cover-video-upload" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forest-900 hover:bg-forest-800 text-parchment-100 border border-brass-400/40 text-[11px] font-mono cursor-pointer transition-colors">
+                <span>Load Video</span>
+              </label>
+              <input type="file" id="cover-video-upload" accept="video/*" class="hidden" disabled />
+
+              <button type="button" id="cover-video-mute-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-forest-900 hover:bg-forest-800 text-brass-300 border border-brass-400/45 text-[11px] font-mono transition-colors cursor-pointer">
+                <span id="video-mute-icon"></span>
+                <span id="video-mute-label">Video: Muted</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Text & Actions -->
+        <div class="w-full p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-950/90 border border-brass-400/35">
+                <span class="w-2 h-2 rounded-full bg-brass-400"></span>
+                <span class="font-mono text-xs uppercase tracking-widest text-brass-300">La ciudad de las bestias · 2002</span>
+              </div>
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-wide text-parchment-100">
+                City of the Beasts
+              </h1>
+              <p class="font-serif italic text-sm sm:text-base lg:text-lg text-brass-300">
+                Book One of the Memories of the Eagle and the Jaguar Trilogy
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:max-w-md w-full shrink-0">
+              <div class="rounded-xl bg-forest-950/85 border border-brass-400/35 p-3.5 space-y-1">
+                <p class="font-mono text-[11px] uppercase tracking-widest text-brass-400">Author</p>
+                <p class="font-display text-base font-bold text-parchment-100">Isabel Allende</p>
+              </div>
+              <div class="rounded-xl bg-forest-950/85 border border-brass-400/35 p-3.5 space-y-1">
+                <p class="font-mono text-[11px] uppercase tracking-widest text-brass-400">Genre</p>
+                <p class="font-serif text-sm font-semibold text-parchment-100">Adventure, Fantasy &amp; Magical Realism</p>
+              </div>
+            </div>
+          </div>
+
+          <blockquote class="border-l-2 border-brass-400 pl-4 py-1 font-serif text-sm sm:text-base text-parchment-200/90 leading-relaxed">
+            Deep within the uncharted mist of the Amazon rainforest lies a legendary civilization guarded by ancient spirits. Alongside the People of the Mist, Alexander Cold and Nadia Santos must awaken the power of the Jaguar and the Eagle to protect a sacred world from greed and betrayal.
+          </blockquote>
+
+          <div class="space-y-4 pt-3 border-t border-brass-400/20">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button
+            type="button"
+            id="enter-showcase-btn"
+            class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brass-500 via-brass-400 to-brass-300 hover:brightness-105 text-forest-950 font-display font-bold text-sm sm:text-base tracking-wide shadow-lg transition-all cursor-pointer"
+          >
+            <span>Enter Literary Showcase</span>
+          </button>
+
+          <button
+            type="button"
+            id="cover-music-toggle-btn"
+            class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-forest-950/90 hover:bg-forest-800 text-brass-300 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            <span class="music-icon-slot"></span>
+            <span class="music-label-slot">Music: Off</span>
+          </button>
+
+          <button
+            type="button"
+            id="cover-view-members-btn"
+            class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-forest-950/90 hover:bg-forest-800 text-parchment-100 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            <span>Cast &amp; Group</span>
+          </button>
+        </div>
+
+        <!-- Editor-Only Custom Music Controls -->
+        <div id="editor-music-controls" class="hidden rounded-xl bg-forest-950/90 border border-brass-400/35 p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-brass-400">Editor Audio Track</p>
+            <p id="music-track-status" class="font-mono text-xs text-parchment-200/90">Current: Built-in Amazonian Synth</p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1 lg:max-w-2xl">
+            <input
+              type="url"
+              id="custom-music-url-input"
+              placeholder="Paste audio URL (MP3 / WAV / OGG)..."
+              class="flex-1 rounded-lg bg-forest-900 border border-brass-400/30 px-3 py-2 text-xs font-mono text-parchment-100 placeholder:text-parchment-200/40 focus:outline-none focus:border-brass-400"
+            />
+            <button
+              type="button"
+              id="apply-music-url-btn"
+              class="px-3 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-brass-300 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+            >
+              Use URL
+            </button>
+            <label
+              for="custom-music-file-upload"
+              class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-parchment-100 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+            >
+              <span>Upload Audio</span>
+            </label>
+            <input type="file" id="custom-music-file-upload" accept="audio/*" class="hidden" disabled />
+            <button
+              type="button"
+              id="reset-music-synth-btn"
+              class="px-3 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-parchment-200/80 border border-brass-400/25 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+              title="Revert to built-in ambient synth"
+            >
+              Reset Synth
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-forest-950/70 border border-brass-400/20 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+              <span class="font-mono uppercase tracking-wider text-brass-400">Presented by Group 7</span>
+              <span class="text-parchment-200/80">Ramil Dulatre · Nickaela Del Rosario · Jomar Ulalan · Raniel Aspillaga · Marcelito Gabay · Franchesca Nimes · Nathan Hanacho · John Louie Galera</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-1.5 w-full bg-gradient-to-r from-forest-950 via-brass-400 to-forest-950"></div>
+    </div>
+  </section>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-forest-950/92 backdrop-blur-md border-b border-brass-400/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <button type="button" id="brand-home-btn" class="text-left group cursor-pointer shrink-0">
+        <span class="font-display text-lg sm:text-xl font-bold tracking-wide text-parchment-100 group-hover:text-brass-400 transition-colors">
+          City of the Beasts
+        </span>
+      </button>
+
+      <nav aria-label="Primary Sections" class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <button type="button" data-nav="home" class="nav-link text-parchment-100/80 hover:text-brass-400 transition-colors cursor-pointer py-1">Home</button>
+        <button type="button" data-nav="about" class="nav-link text-parchment-100/80 hover:text-brass-400 transition-colors cursor-pointer py-1">About</button>
+        <button type="button" data-nav="characters" class="nav-link text-brass-400 font-semibold transition-colors cursor-pointer py-1 border-b-2 border-brass-400">Characters</button>
+        <button type="button" data-nav="conclusion" class="nav-link text-parchment-100/80 hover:text-brass-400 transition-colors cursor-pointer py-1">Conclusion</button>
+      </nav>
+
+      <!-- Right Action Buttons: Editor Status, Publish, Editor Sign In, Music, Group Members & Exit -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-forest-900/90 border border-brass-400/30 text-xs font-mono text-parchment-200">
+          <span id="editor-status-dot" class="w-2 h-2 rounded-full bg-brass-400"></span>
+          <span id="editor-status-text">View Only Mode (Visitors)</span>
+        </div>
+
+        <button
+          type="button"
+          id="publish-cloud-btn"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brass-400 hover:bg-brass-300 text-forest-950 font-semibold text-xs transition-colors cursor-pointer shadow-sm"
+          title="Publish Showcase Updates"
+        >
+          <span>Publish</span>
+        </button>
+
+        <button
+          type="button"
+          id="editor-auth-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-brass-300 hover:text-brass-400 border border-brass-400/45 font-mono text-xs transition-colors cursor-pointer shadow-sm"
+          title="Sign In as Editor"
+        >
+          <span>Editor Sign In</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-music-toggle-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-brass-300 hover:text-brass-400 border border-brass-400/45 font-mono text-xs transition-colors cursor-pointer shadow-sm"
+          title="Toggle Amazonian Ambient Music"
+        >
+          <span class="music-icon-slot"></span>
+          <span class="music-label-slot hidden sm:inline">Music: Off</span>
+        </button>
+
+        <button
+          type="button"
+          id="group-members-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-brass-300 hover:text-brass-400 border border-brass-400/45 font-mono text-xs transition-colors cursor-pointer shadow-sm"
+          title="View Group Members"
+        >
+          <span>Group Members</span>
+        </button>
+
+        <button
+          type="button"
+          id="exit-to-cover-btn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-brass-300 hover:text-brass-400 border border-brass-400/45 font-semibold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm"
+          title="Return to Cover Page"
+        >
+          <span>Exit</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Strip -->
+    <div class="flex md:hidden items-center justify-around border-t border-brass-400/15 bg-forest-950 px-2 py-2 text-xs">
+      <button type="button" data-nav="home" class="mobile-nav-link px-2.5 py-1 rounded text-parchment-100/80 cursor-pointer">Home</button>
+      <button type="button" data-nav="about" class="mobile-nav-link px-2.5 py-1 rounded text-parchment-100/80 cursor-pointer">About</button>
+      <button type="button" data-nav="characters" class="mobile-nav-link px-2.5 py-1 rounded bg-forest-800 text-brass-400 font-semibold cursor-pointer">Characters</button>
+      <button type="button" data-nav="conclusion" class="mobile-nav-link px-2.5 py-1 rounded text-parchment-100/80 cursor-pointer">Conclusion</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    <!-- Home Section -->
+    <section id="section-home" class="rounded-xl bg-gradient-to-br from-forest-800/85 via-myrtle-dark/90 to-forest-900 border border-brass-400/30 p-6 sm:p-8 shadow-xl space-y-6">
+      <div class="space-y-2">
+        <p class="font-mono text-xs uppercase tracking-widest text-brass-400">Isabel Allende · La ciudad de las bestias (2002)</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-parchment-100">City of the Beasts — Forest Literary Showcase</h2>
+        <p class="font-serif text-sm sm:text-base text-parchment-200/90 leading-relaxed max-w-3xl">
+          Explore the characters, expedition allies, and spiritual guardians of the Amazon rainforest presented by Group 7.
+        </p>
+      </div>
+      <div id="cast-roster-badges" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-brass-400/20"></div>
+
+      <!-- Group / Cast Photo Insertion Block -->
+      <div class="rounded-xl bg-forest-950/85 border border-brass-400/30 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-brass-400">Group 7 Ensemble</p>
+            <h3 class="font-display text-lg font-bold text-parchment-100">Group / Cast Photo</h3>
+          </div>
+
+          <label
+            id="homepage-cast-photo-label"
+            for="homepage-cast-photo-upload"
+            class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-brass-300 border border-brass-400/45 font-mono text-xs cursor-pointer transition-colors"
+            title="Upload a Group / Cast Photo (Editor Only)"
+          >
+            <span>Upload Cast Photo</span>
+          </label>
+          <input type="file" id="homepage-cast-photo-upload" accept="image/*" class="hidden" disabled />
+        </div>
+
+        <div id="homepage-cast-photo-frame" class="relative w-full h-56 sm:h-72 rounded-xl overflow-hidden bg-forest-900 border border-brass-400/25 flex items-center justify-center">
+          <div id="homepage-cast-placeholder" class="text-center p-6 space-y-2">
+            <p class="font-display text-base sm:text-lg font-bold text-brass-300">Group 7 — City of the Beasts Cast</p>
+            <p class="font-serif text-xs sm:text-sm text-parchment-200/80 max-w-xl mx-auto">
+              Ramil Dulatre · Nickaela Del Rosario · Jomar Ulalan · Raniel Aspillaga · Marcelito Gabay · Franchesca Nimes · Nathan Hanacho · John Louie Galera
+            </p>
+            <p class="font-mono text-[11px] text-parchment-200/60">
+              Sign in as an authorized editor to insert a custom Group / Cast photo on the homepage.
+            </p>
+          </div>
+          <img
+            id="homepage-cast-photo-img"
+            src=""
+            alt="Group 7 Cast Photo"
+            class="hidden w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="section-characters" class="space-y-6">
+      <div class="rounded-xl bg-forest-900/85 border border-brass-400/25 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-brass-400">Cast &amp; Literary Profiles</p>
+          <h2 class="font-display text-2xl font-bold text-parchment-100 mt-0.5">Characters of the Amazon</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="All" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brass-400 text-forest-950 cursor-pointer">All</button>
+          <button type="button" data-filter="Main Protagonists" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest-800 text-parchment-100 border border-brass-400/30 cursor-pointer">Main Protagonists</button>
+          <button type="button" data-filter="Expedition Team" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest-800 text-parchment-100 border border-brass-400/30 cursor-pointer">Expedition Team</button>
+          <button type="button" data-filter="Indigenous & Spiritual" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest-800 text-parchment-100 border border-brass-400/30 cursor-pointer">Indigenous &amp; Spiritual</button>
+        </div>
+      </div>
+
+      <div id="character-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="section-about" class="rounded-xl bg-forest-900/85 border border-brass-400/25 p-6 sm:p-8 space-y-4">
+      <p class="font-mono text-xs uppercase tracking-widest text-brass-400">About the Novel</p>
+      <h2 class="font-display text-2xl font-bold text-parchment-100">Into the Mist of the Amazon</h2>
+      <p class="font-serif text-sm sm:text-base text-parchment-200/90 leading-relaxed">
+        Published in 2002 by Isabel Allende, <em>City of the Beasts</em> follows fifteen-year-old Alexander Cold as he travels with his grandmother Kate Cold into the uncharted Amazon rainforest, where he meets Nadia Santos and discovers the sacred world of the People of the Mist.
+      </p>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="section-conclusion" class="rounded-xl bg-forest-900/85 border border-brass-400/25 p-6 sm:p-8 space-y-4">
+      <p class="font-mono text-xs uppercase tracking-widest text-brass-400">Conclusion</p>
+      <h2 class="font-display text-2xl font-bold text-parchment-100">Harmony Between Nature and Humanity</h2>
+      <p class="font-serif text-sm sm:text-base text-parchment-200/90 leading-relaxed">
+        Through courage, respect for indigenous wisdom, and spiritual awakening, Alexander and Nadia help safeguard the sacred balance of the rainforest against greed and exploitation.
+      </p>
+    </section>
+  </main>
+
+  <!-- Group Members Modal -->
+  <div id="group-members-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-2xl bg-forest-900 border border-brass-400/45 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-forest-950 border-b border-brass-400/25 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-brass-400">Group 7</p>
+          <h3 class="font-display text-lg font-bold text-parchment-100">Group Members</h3>
+        </div>
+        <button type="button" id="close-members-modal-btn" class="text-parchment-200 hover:text-brass-400 text-lg font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-3 text-sm text-parchment-100">
+        <p class="font-mono text-xs uppercase tracking-wider text-brass-300">Presenters &amp; Characters</p>
+        <p class="leading-relaxed">Ramil Dulatre (Alex) · Nickaela Del Rosario (Nadia) · Jomar Ulalan (Joel) · Raniel Aspillaga (Walimai) · Marcelito Gabay (Captain Ariosto) · Franchesca Nimes (Dr. Omayra) · Nathan Hanacho (Padre Valdemero) · John Louie Galera (Karawaki)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editor Sign-In Modal -->
+  <div id="editor-login-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-2xl bg-forest-900 border border-brass-400/45 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-forest-950 border-b border-brass-400/25 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-brass-400">Editorial Access</p>
+          <h3 class="font-display text-lg font-bold text-parchment-100">Editor Sign In</h3>
+        </div>
+        <button type="button" id="close-editor-modal-btn" class="text-parchment-200 hover:text-brass-400 text-lg font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <form id="editor-login-form" class="p-6 space-y-4">
+        <div class="space-y-1.5">
+          <label for="editor-email-input" class="block font-mono text-xs uppercase tracking-wider text-brass-300">Editor Name</label>
+          <input
+            type="text"
+            id="editor-email-input"
+            required
+            placeholder="Ramil Dulatre"
+            class="w-full rounded-lg bg-forest-950 border border-brass-400/35 px-3.5 py-2.5 text-sm text-parchment-100 focus:outline-none focus:border-brass-400"
+          />
+        </div>
+        <div class="space-y-1.5">
+          <label for="editor-password-input" class="block font-mono text-xs uppercase tracking-wider text-brass-300">Password</label>
+          <input
+            type="password"
+            id="editor-password-input"
+            required
+            placeholder="••••••••••••"
+            class="w-full rounded-lg bg-forest-950 border border-brass-400/35 px-3.5 py-2.5 text-sm text-parchment-100 focus:outline-none focus:border-brass-400"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-lg bg-brass-400 hover:bg-brass-300 text-forest-950 font-semibold text-sm transition-colors cursor-pointer"
+        >
+          Unlock Editor Controls
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_CONFIG = {
+      rowId: "city-of-the-beasts-showcase-v1",
+      authorizedEditors: [
+        { name: "ramil dulatre", displayName: "Ramil Dulatre", password: "HckersView123" },
+        { name: "owner", displayName: "Site Owner", password: "OwnerView123" }
+      ]
+    };
+
+    const CAST_MEMBERS = [
+      { id: "alex", member: "Ramil Dulatre", name: "Alexander Cold (Alex)", category: "Main Protagonists", summary: "A fifteen-year-old boy who discovers his Jaguar spirit totem deep in the Amazon.", photo: "" },
+      { id: "nadia", member: "Nickaela Del Rosario", name: "Nadia Santos (Nadia)", category: "Main Protagonists", summary: "A resourceful twelve-year-old girl raised in the rainforest whose spirit animal is the Eagle.", photo: "" },
+      { id: "joel", member: "Jomar Ulalan", name: "Joel Gonzalez (Joel)", category: "Expedition Team", summary: "The expedition photographer whose lens captures both the wonders and dangers of the rainforest.", photo: "" },
+      { id: "walimai", member: "Raniel Aspillaga", name: "Walimai", category: "Indigenous & Spiritual", summary: "A mystical shaman and guardian who guides Alexander and Nadia into the sacred realm.", photo: "" },
+      { id: "ariosto", member: "Marcelito Gabay", name: "Captain Ariosto", category: "Expedition Team", summary: "A figure tied to the expedition and the conflicts surrounding the rainforest and its people.", photo: "" },
+      { id: "omayra", member: "Franchesca Nimes", name: "Dr. Omayra Torres", category: "Expedition Team", summary: "An anthropologist connected to the expedition who studies the indigenous tribes of the Amazon.", photo: "" },
+      { id: "valdemero", member: "Nathan Hanacho", name: "Padre Valdemero", category: "Indigenous & Spiritual", summary: "A missionary priest whose presence and history intersect with the mission and the forest.", photo: "" },
+      { id: "karawaki", member: "John Louie Galera", name: "Karawaki", category: "Indigenous & Spiritual", summary: "A perceptive indigenous guide and translator who helps bridge worlds along the expedition.", photo: "" }
+    ];
+
+    let activeCategory = "All";
+    let isAuthorizedEditor = false;
+    let currentEditorName = "";
+    let isMusicPlaying = false;
+    let isVideoMuted = true;
+
+    const editorStatusDot = document.getElementById("editor-status-dot");
+    const editorStatusText = document.getElementById("editor-status-text");
+    const editorAuthBtn = document.getElementById("editor-auth-btn");
+    const publishCloudBtn = document.getElementById("publish-cloud-btn");
+    const editorLoginModal = document.getElementById("editor-login-modal");
+    const closeEditorModalBtn = document.getElementById("close-editor-modal-btn");
+    const editorLoginForm = document.getElementById("editor-login-form");
+    const editorEmailInput = document.getElementById("editor-email-input");
+    const editorPasswordInput = document.getElementById("editor-password-input");
+    const coverPageGate = document.getElementById("cover-page-gate");
+    const enterShowcaseBtn = document.getElementById("enter-showcase-btn");
+    const exitToCoverBtn = document.getElementById("exit-to-cover-btn");
+    const homepageCastPhotoUpload = document.getElementById("homepage-cast-photo-upload");
+    const homepageCastPhotoLabel = document.getElementById("homepage-cast-photo-label");
+    const homepageCastPhotoImg = document.getElementById("homepage-cast-photo-img");
+    const homepageCastPlaceholder = document.getElementById("homepage-cast-placeholder");
+    const coverImageUpload = document.getElementById("cover-image-upload");
+    const coverImageUploadLabel = document.getElementById("cover-image-upload-label");
+    const coverVideoUpload = document.getElementById("cover-video-upload");
+    const coverVideoUploadLabel = document.getElementById("cover-video-upload-label");
+    const editorMusicControls = document.getElementById("editor-music-controls");
+    const customMusicUrlInput = document.getElementById("custom-music-url-input");
+    const applyMusicUrlBtn = document.getElementById("apply-music-url-btn");
+    const customMusicFileUpload = document.getElementById("custom-music-file-upload");
+    const resetMusicSynthBtn = document.getElementById("reset-music-synth-btn");
+    const musicTrackStatus = document.getElementById("music-track-status");
+    const groupMembersModal = document.getElementById("group-members-modal");
+    const closeMembersModalBtn = document.getElementById("close-members-modal-btn");
+
+    function navigateToSection(sectionName) {
+      const targetId = `section-${sectionName}`;
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        const isActive = link.dataset.nav === sectionName;
+        link.classList.toggle("text-brass-400", isActive);
+        link.classList.toggle("font-semibold", isActive);
+        link.classList.toggle("border-b-2", isActive);
+        link.classList.toggle("border-brass-400", isActive);
+        link.classList.toggle("text-parchment-100/80", !isActive);
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        const isActive = link.dataset.nav === sectionName;
+        link.classList.toggle("bg-forest-800", isActive);
+        link.classList.toggle("text-brass-400", isActive);
+        link.classList.toggle("font-semibold", isActive);
+        link.classList.toggle("text-parchment-100/80", !isActive);
+      });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = "px-4 py-2.5 rounded-lg bg-forest-900 text-parchment-100 border border-brass-400/50 text-xs font-mono shadow-xl";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function updateEditorPermissionUI() {
+      if (isAuthorizedEditor) {
+        editorStatusDot?.classList.replace("bg-brass-400", "bg-emerald-400");
+        if (editorStatusText) editorStatusText.textContent = `Editor Active (${currentEditorName})`;
+        if (editorAuthBtn) editorAuthBtn.innerHTML = "<span>Sign Out</span>";
+        publishCloudBtn?.classList.remove("hidden");
+        homepageCastPhotoLabel?.classList.remove("hidden");
+        if (homepageCastPhotoUpload) homepageCastPhotoUpload.disabled = false;
+        coverImageUploadLabel?.classList.remove("hidden");
+        coverVideoUploadLabel?.classList.remove("hidden");
+        if (coverImageUpload) coverImageUpload.disabled = false;
+        if (coverVideoUpload) coverVideoUpload.disabled = false;
+        editorMusicControls?.classList.remove("hidden");
+        if (customMusicFileUpload) customMusicFileUpload.disabled = false;
+        if (customMusicUrlInput) customMusicUrlInput.disabled = false;
+        if (applyMusicUrlBtn) applyMusicUrlBtn.disabled = false;
+        if (resetMusicSynthBtn) resetMusicSynthBtn.disabled = false;
+      } else {
+        editorStatusDot?.classList.replace("bg-emerald-400", "bg-brass-400");
+        if (editorStatusText) editorStatusText.textContent = "View Only Mode (Visitors)";
+        if (editorAuthBtn) editorAuthBtn.innerHTML = "<span>Editor Sign In</span>";
+        publishCloudBtn?.classList.add("hidden");
+        homepageCastPhotoLabel?.classList.add("hidden");
+        if (homepageCastPhotoUpload) homepageCastPhotoUpload.disabled = true;
+        coverImageUploadLabel?.classList.add("hidden");
+        coverVideoUploadLabel?.classList.add("hidden");
+        if (coverImageUpload) coverImageUpload.disabled = true;
+        if (coverVideoUpload) coverVideoUpload.disabled = true;
+        editorMusicControls?.classList.add("hidden");
+        if (customMusicFileUpload) customMusicFileUpload.disabled = true;
+        if (customMusicUrlInput) customMusicUrlInput.disabled = true;
+        if (applyMusicUrlBtn) applyMusicUrlBtn.disabled = true;
+        if (resetMusicSynthBtn) resetMusicSynthBtn.disabled = true;
+      }
+    }
+
+    function renderRosterAndCards() {
+      const roster = document.getElementById("cast-roster-badges");
+      if (roster) {
+        roster.innerHTML = CAST_MEMBERS.map((c) => `
+          <div class="rounded-lg bg-forest-950/75 border border-brass-400/25 px-3.5 py-2.5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brass-400">${c.member}</p>
+            <p class="font-display text-sm font-bold text-parchment-100">${c.name}</p>
+          </div>
+        `).join("");
+      }
+
+      const grid = document.getElementById("character-grid");
+      if (grid) {
+        const filtered = activeCategory === "All"
+          ? CAST_MEMBERS
+          : CAST_MEMBERS.filter((c) => c.category === activeCategory);
+
+        grid.innerHTML = filtered.map((c) => `
+          <article class="rounded-xl bg-forest-900/90 border border-brass-400/30 p-5 flex flex-col justify-between space-y-4 shadow-lg">
+            <div class="space-y-3">
+              <div class="relative w-full h-40 rounded-lg overflow-hidden bg-forest-950 border border-brass-400/20 flex items-center justify-center">
+                ${
+                  c.photo
+                    ? `<img src="${c.photo}" alt="${c.name}" class="w-full h-full object-cover" />`
+                    : `<span class="font-mono text-xs uppercase tracking-wider text-brass-300/70">${c.name}</span>`
+                }
+              </div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-950 border border-brass-400/30 font-mono text-[10px] uppercase tracking-wider text-brass-300">
+                ${c.category}
+              </span>
+              <h3 class="font-display text-lg font-bold text-parchment-100">${c.name}</h3>
+              <p class="font-serif text-sm text-parchment-200/90 leading-relaxed">${c.summary}</p>
+            </div>
+            <div class="pt-2 border-t border-brass-400/15 flex items-center justify-between gap-2">
+              <p class="font-mono text-xs text-brass-400">Presenter: ${c.member}</p>
+              ${
+                isAuthorizedEditor
+                  ? `
+                    <label
+                      for="char-photo-upload-${c.id}"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forest-950 hover:bg-forest-800 text-brass-300 border border-brass-400/40 font-mono text-[11px] cursor-pointer transition-colors"
+                    >
+                      <span>Upload Photo</span>
+                    </label>
+                    <input type="file" id="char-photo-upload-${c.id}" data-char-id="${c.id}" accept="image/*" class="char-photo-input hidden" />
+                  `
+                  : ""
+              }
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll(".char-photo-input").forEach((input) => {
+          input.addEventListener("change", (e) => {
+            if (!isAuthorizedEditor) {
+              showToast("Only authorized editors can upload character photos");
+              e.target.value = "";
+              return;
+            }
+            const charId = e.target.dataset.charId;
+            const file = e.target.files?.[0];
+            const targetChar = CAST_MEMBERS.find((item) => item.id === charId);
+            if (!file || !targetChar) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              if (typeof reader.result === "string") {
+                targetChar.photo = reader.result;
+                renderRosterAndCards();
+                showToast(`Updated photo for ${targetChar.name}`);
+              }
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+      }
+    }
+
+    editorAuthBtn?.addEventListener("click", () => {
+      if (isAuthorizedEditor) {
+        isAuthorizedEditor = false;
+        currentEditorName = "";
+        updateEditorPermissionUI();
+        renderRosterAndCards();
+        showToast("Signed out of editor mode");
+      } else {
+        editorLoginModal?.classList.remove("hidden");
+        editorEmailInput?.focus();
+      }
+    });
+
+    closeEditorModalBtn?.addEventListener("click", () => {
+      editorLoginModal?.classList.add("hidden");
+    });
+
+    editorLoginForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredName = (editorEmailInput?.value || "").trim().toLowerCase();
+      const enteredPassword = editorPasswordInput?.value || "";
+      const matchedEditor = SUPABASE_CONFIG.authorizedEditors.find(
+        (editor) => editor.name.toLowerCase() === enteredName && editor.password === enteredPassword
+      );
+      if (matchedEditor) {
+        isAuthorizedEditor = true;
+        currentEditorName = matchedEditor.displayName;
+        editorLoginModal?.classList.add("hidden");
+        editorLoginForm.reset();
+        updateEditorPermissionUI();
+        renderRosterAndCards();
+        showToast(`Editor unlocked for ${matchedEditor.displayName}`);
+      } else {
+        showToast("Invalid editor name or password");
+      }
+    });
+
+    document.querySelectorAll("[data-filter]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        activeCategory = chip.dataset.filter || "All";
+        document.querySelectorAll("[data-filter]").forEach((btn) => {
+          const selected = btn.dataset.filter === activeCategory;
+          btn.classList.toggle("bg-brass-400", selected);
+          btn.classList.toggle("text-forest-950", selected);
+          btn.classList.toggle("bg-forest-800", !selected);
+          btn.classList.toggle("text-parchment-100", !selected);
+        });
+        renderRosterAndCards();
+      });
+    });
+
+    publishCloudBtn?.addEventListener("click", () => {
+      if (!isAuthorizedEditor) {
+        showToast("Only authorized editors can publish updates");
+        return;
+      }
+      showToast("Showcase state is ready for deployment");
+    });
+
+    document.querySelectorAll("[data-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigateToSection(btn.dataset.nav || "home");
+      });
+    });
+
+    document.getElementById("brand-home-btn")?.addEventListener("click", () => {
+      navigateToSection("home");
+    });
+
+    document.getElementById("group-members-btn")?.addEventListener("click", () => {
+      groupMembersModal?.classList.remove("hidden");
+    });
+
+    document.getElementById("cover-view-members-btn")?.addEventListener("click", () => {
+      coverPageGate?.classList.add("hidden");
+      groupMembersModal?.classList.remove("hidden");
+    });
+
+    closeMembersModalBtn?.addEventListener("click", () => {
+      groupMembersModal?.classList.add("hidden");
+    });
+
+    enterShowcaseBtn?.addEventListener("click", () => {
+      coverPageGate?.classList.add("hidden");
+    });
+
+    exitToCoverBtn?.addEventListener("click", () => {
+      coverPageGate?.classList.remove("hidden");
+    });
+
+    homepageCastPhotoUpload?.addEventListener("change", (e) => {
+      if (!isAuthorizedEditor) {
+        showToast("Only authorized editors can upload the Group / Cast photo");
+        e.target.value = "";
+        return;
+      }
+      const file = e.target.files?.[0];
+      if (!file || !homepageCastPhotoImg) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          homepageCastPhotoImg.src = reader.result;
+          homepageCastPhotoImg.classList.remove("hidden");
+          homepageCastPlaceholder?.classList.add("hidden");
+          showToast(`Updated Group / Cast photo: ${file.name}`);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    coverImageUpload?.addEventListener("change", (e) => {
+      if (!isAuthorizedEditor) {
+        showToast("Only authorized editors can change the cover artwork");
+        e.target.value = "";
+        return;
+      }
+      const file = e.target.files?.[0];
+      const artworkContainer = document.getElementById("cover-artwork-container");
+      if (!file || !artworkContainer) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          artworkContainer.innerHTML = `<img src="${reader.result}" alt="Custom Cover Art" class="w-full h-full object-cover" />`;
+          showToast(`Updated cover artwork: ${file.name}`);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Cover Video Canvas & Mute Toggle
+    const coverCanvas = document.getElementById("cover-story-canvas");
+    const coverLocalVideo = document.getElementById("cover-local-video");
+    const coverVideoMuteBtn = document.getElementById("cover-video-mute-btn");
+    const videoMuteLabel = document.getElementById("video-mute-label");
+
+    function updateVideoMuteUI() {
+      if (coverLocalVideo) coverLocalVideo.muted = isVideoMuted;
+      if (videoMuteLabel) videoMuteLabel.textContent = isVideoMuted ? "Video: Muted" : "Video: Sound On";
+    }
+
+    coverVideoMuteBtn?.addEventListener("click", () => {
+      isVideoMuted = !isVideoMuted;
+      updateVideoMuteUI();
+    });
+
+    coverVideoUpload?.addEventListener("change", (e) => {
+      if (!isAuthorizedEditor) {
+        showToast("Only authorized editors can load a custom story video");
+        e.target.value = "";
+        return;
+      }
+      const file = e.target.files?.[0];
+      if (!file || !coverLocalVideo) return;
+      const url = URL.createObjectURL(file);
+      coverLocalVideo.src = url;
+      coverLocalVideo.classList.remove("hidden");
+      coverCanvas?.classList.add("hidden");
+      coverLocalVideo.play().catch(() => {});
+      showToast(`Loaded video: ${file.name}`);
+    });
+
+    function drawCoverCanvas() {
+      if (!coverCanvas || coverCanvas.classList.contains("hidden")) return;
+      const ctx = coverCanvas.getContext("2d");
+      if (!ctx) return;
+      const w = coverCanvas.width = coverCanvas.clientWidth || 400;
+      const h = coverCanvas.height = coverCanvas.clientHeight || 400;
+      const t = performance.now() * 0.001;
+
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "#05110c");
+      grad.addColorStop(0.55, "#102a1e");
+      grad.addColorStop(1, "#06140e");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 16; i++) {
+        const px = ((i * 73 + t * (12 + (i % 5) * 3)) % (w + 40)) - 20;
+        const py = ((i * 51 + Math.sin(t + i) * 18) % (h - 40)) + 20;
+        ctx.beginPath();
+        ctx.arc(px, py, 1.5 + (i % 3) * 0.7, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(235, 209, 141, 0.55)";
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawCoverCanvas);
+    }
+
+    // Ambient Music Toggle via Tone.js or Custom Audio Track
+    let ambientSynth = null;
+    let ambientLoop = null;
+    let customAudioPlayer = null;
+    let customAudioSourceLabel = "";
+
+    function updateMusicLabels() {
+      document.querySelectorAll(".music-label-slot").forEach((el) => {
+        el.textContent = isMusicPlaying ? "Music: On" : "Music: Off";
+      });
+    }
+
+    function updateTrackStatusText() {
+      if (!musicTrackStatus) return;
+      musicTrackStatus.textContent = customAudioPlayer && customAudioSourceLabel
+        ? `Current: ${customAudioSourceLabel}`
+        : "Current: Built-in Amazonian Synth";
+    }
+
+    async function stopAllMusic() {
+      try {
+        Tone.Transport.stop();
+      } catch (e) {}
+      if (customAudioPlayer) {
+        try {
+          customAudioPlayer.pause();
+        } catch (e) {}
+      }
+      isMusicPlaying = false;
+      updateMusicLabels();
+    }
+
+    async function setCustomAudioSource(sourceUrl, labelText) {
+      if (!isAuthorizedEditor) {
+        showToast("Only authorized editors can edit the music");
+        return;
+      }
+      const wasPlaying = isMusicPlaying;
+      await stopAllMusic();
+
+      if (!customAudioPlayer) {
+        customAudioPlayer = new Audio();
+        customAudioPlayer.loop = true;
+      }
+      customAudioPlayer.src = sourceUrl;
+      customAudioSourceLabel = labelText;
+      updateTrackStatusText();
+
+      if (wasPlaying) {
+        try {
+          await customAudioPlayer.play();
+          isMusicPlaying = true;
+          updateMusicLabels();
+        } catch (err) {
+          showToast("Loaded track; tap Music button to play");
+        }
+      }
+      showToast(`Updated music track: ${labelText}`);
+    }
+
+    applyMusicUrlBtn?.addEventListener("click", async () => {
+      if (!isAuthorizedEditor) {
+        showToast("Only authorized editors can edit the music");
+        return;
+      }
+      const url = (customMusicUrlInput?.value || "").trim();
+      if (!url) {
+        showToast("Please enter an audio URL first");
+        return;
+      }
+      await setCustomAudioSource(url, url);
+    });
+
+    customMusicFileUpload?.addEventListener("change", async (e) => {
+      if (!isAuthorizedEditor) {
+        showToast("Only authorized editors can edit the music");
+        e.target.value = "";
+        return;
+      }
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      await setCustomAudioSource(objectUrl, file.name);
+      e.target.value = "";
+    });
+
+    resetMusicSynthBtn?.addEventListener("click", async () => {
+      if (!isAuthorizedEditor) {
+        showToast("Only authorized editors can edit the music");
+        return;
+      }
+      const wasPlaying = isMusicPlaying;
+      await stopAllMusic();
+      if (customAudioPlayer) {
+        customAudioPlayer.removeAttribute("src");
+        customAudioPlayer.load();
+      }
+      customAudioSourceLabel = "";
+      if (customMusicUrlInput) customMusicUrlInput.value = "";
+      updateTrackStatusText();
+      showToast("Reverted to built-in Amazonian synth");
+      if (wasPlaying) {
+        await toggleAmbientMusic();
+      }
+    });
+
+    async function toggleAmbientMusic() {
+      try {
+        if (customAudioPlayer && customAudioPlayer.src) {
+          if (!isMusicPlaying) {
+            await customAudioPlayer.play();
+            isMusicPlaying = true;
+            showToast("Custom music playing");
+          } else {
+            customAudioPlayer.pause();
+            isMusicPlaying = false;
+            showToast("Custom music paused");
+          }
+          updateMusicLabels();
+          return;
+        }
+
+        if (!ambientSynth) {
+          ambientSynth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "sine" },
+            envelope: { attack: 1.2, decay: 1.5, sustain: 0.4, release: 2.5 }
+          }).toDestination();
+          ambientSynth.volume.value = -14;
+          const chords = [["C3", "G3", "B3"], ["A2", "E3", "G3"], ["F2", "C3", "E3"], ["G2", "D3", "F3"]];
+          let idx = 0;
+          ambientLoop = new Tone.Loop((time) => {
+            ambientSynth.triggerAttackRelease(chords[idx % chords.length], "2n", time);
+            idx++;
+          }, "2m");
+        }
+
+        if (!isMusicPlaying) {
+          await Tone.start();
+          ambientLoop.start(0);
+          Tone.Transport.start();
+          isMusicPlaying = true;
+          showToast("Amazonian ambient music started");
+        } else {
+          Tone.Transport.stop();
+          isMusicPlaying = false;
+          showToast("Amazonian ambient music paused");
+        }
+
+        updateMusicLabels();
+      } catch (err) {
+        showToast("Unable to start audio right now");
+      }
+    }
+
+    document.getElementById("cover-music-toggle-btn")?.addEventListener("click", toggleAmbientMusic);
+    document.getElementById("nav-music-toggle-btn")?.addEventListener("click", toggleAmbientMusic);
+
+    // Initialize Page
+    updateEditorPermissionUI();
+    updateVideoMuteUI();
+    renderRosterAndCards();
+    requestAnimationFrame(drawCoverCanvas);
+  </script>
+</body>
+</html>
