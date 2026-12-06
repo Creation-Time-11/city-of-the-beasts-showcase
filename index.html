@@ -197,72 +197,72 @@
           </blockquote>
 
           <div class="space-y-4 pt-3 border-t border-brass-400/20">
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <button
-            type="button"
-            id="enter-showcase-btn"
-            class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brass-500 via-brass-400 to-brass-300 hover:brightness-105 text-forest-950 font-display font-bold text-sm sm:text-base tracking-wide shadow-lg transition-all cursor-pointer"
-          >
-            <span>Enter Literary Showcase</span>
-          </button>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                id="enter-showcase-btn"
+                class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brass-500 via-brass-400 to-brass-300 hover:brightness-105 text-forest-950 font-display font-bold text-sm sm:text-base tracking-wide shadow-lg transition-all cursor-pointer"
+              >
+                <span>Enter Literary Showcase</span>
+              </button>
 
-          <button
-            type="button"
-            id="cover-music-toggle-btn"
-            class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-forest-950/90 hover:bg-forest-800 text-brass-300 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
-          >
-            <span class="music-icon-slot"></span>
-            <span class="music-label-slot">Music: Off</span>
-          </button>
+              <button
+                type="button"
+                id="cover-music-toggle-btn"
+                class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-forest-950/90 hover:bg-forest-800 text-brass-300 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                <span class="music-icon-slot"></span>
+                <span class="music-label-slot">Music: Off</span>
+              </button>
 
-          <button
-            type="button"
-            id="cover-view-members-btn"
-            class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-forest-950/90 hover:bg-forest-800 text-parchment-100 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
-          >
-            <span>Cast &amp; Group</span>
-          </button>
-        </div>
+              <button
+                type="button"
+                id="cover-view-members-btn"
+                class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-forest-950/90 hover:bg-forest-800 text-parchment-100 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                <span>Cast &amp; Group</span>
+              </button>
+            </div>
 
-        <!-- Editor-Only Custom Music Controls -->
-        <div id="editor-music-controls" class="hidden rounded-xl bg-forest-950/90 border border-brass-400/35 p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="space-y-0.5">
-            <p class="font-mono text-[10px] uppercase tracking-widest text-brass-400">Editor Audio Track</p>
-            <p id="music-track-status" class="font-mono text-xs text-parchment-200/90">Current: Built-in Amazonian Synth</p>
-          </div>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1 lg:max-w-2xl">
-            <input
-              type="url"
-              id="custom-music-url-input"
-              placeholder="Paste audio URL (MP3 / WAV / OGG)..."
-              class="flex-1 rounded-lg bg-forest-900 border border-brass-400/30 px-3 py-2 text-xs font-mono text-parchment-100 placeholder:text-parchment-200/40 focus:outline-none focus:border-brass-400"
-            />
-            <button
-              type="button"
-              id="apply-music-url-btn"
-              class="px-3 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-brass-300 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
-            >
-              Use URL
-            </button>
-            <label
-              for="custom-music-file-upload"
-              class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-parchment-100 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
-            >
-              <span>Upload Audio</span>
-            </label>
-            <input type="file" id="custom-music-file-upload" accept="audio/*" class="hidden" disabled />
-            <button
-              type="button"
-              id="reset-music-synth-btn"
-              class="px-3 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-parchment-200/80 border border-brass-400/25 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
-              title="Revert to built-in ambient synth"
-            >
-              Reset Synth
-            </button>
-          </div>
-        </div>
+            <!-- Editor-Only Custom Music Controls -->
+            <div id="editor-music-controls" class="hidden rounded-xl bg-forest-950/90 border border-brass-400/35 p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-brass-400">Editor Audio Track</p>
+                <p id="music-track-status" class="font-mono text-xs text-parchment-200/90">Current: Built-in Amazonian Synth</p>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1 lg:max-w-2xl">
+                <input
+                  type="url"
+                  id="custom-music-url-input"
+                  placeholder="Paste audio URL (MP3 / WAV / OGG)..."
+                  class="flex-1 rounded-lg bg-forest-900 border border-brass-400/30 px-3 py-2 text-xs font-mono text-parchment-100 placeholder:text-parchment-200/40 focus:outline-none focus:border-brass-400"
+                />
+                <button
+                  type="button"
+                  id="apply-music-url-btn"
+                  class="px-3 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-brass-300 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+                >
+                  Use URL
+                </button>
+                <label
+                  for="custom-music-file-upload"
+                  class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-parchment-100 border border-brass-400/40 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+                >
+                  <span>Upload Audio</span>
+                </label>
+                <input type="file" id="custom-music-file-upload" accept="audio/*" class="hidden" disabled />
+                <button
+                  type="button"
+                  id="reset-music-synth-btn"
+                  class="px-3 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-parchment-200/80 border border-brass-400/25 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+                  title="Revert to built-in ambient synth"
+                >
+                  Reset Synth
+                </button>
+              </div>
+            </div>
 
-        <div class="rounded-lg bg-forest-950/70 border border-brass-400/20 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+            <div class="rounded-lg bg-forest-950/70 border border-brass-400/20 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
               <span class="font-mono uppercase tracking-wider text-brass-400">Presented by Group 7</span>
               <span class="text-parchment-200/80">Ramil Dulatre · Nickaela Del Rosario · Jomar Ulalan · Raniel Aspillaga · Marcelito Gabay · Franchesca Nimes · Nathan Hanacho · John Louie Galera</span>
             </div>
@@ -301,7 +301,7 @@
           type="button"
           id="publish-cloud-btn"
           class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brass-400 hover:bg-brass-300 text-forest-950 font-semibold text-xs transition-colors cursor-pointer shadow-sm"
-          title="Publish Showcase Updates"
+          title="Save Showcase Media Locally"
         >
           <span>Publish</span>
         </button>
@@ -521,6 +521,64 @@
       { id: "karawaki", member: "John Louie Galera", name: "Karawaki", category: "Indigenous & Spiritual", summary: "A perceptive indigenous guide and translator who helps bridge worlds along the expedition.", photo: "" }
     ];
 
+    // IndexedDB Persistence Helper so images, videos, and audio stay saved across reloads
+    const MEDIA_DB_NAME = "CityOfTheBeastsMediaDB";
+    const MEDIA_STORE_NAME = "mediaAssets";
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(MEDIA_DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+            db.createObjectStore(MEDIA_STORE_NAME);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function savePersistedAsset(key, value) {
+      try {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE_NAME, "readwrite");
+          tx.objectStore(MEDIA_STORE_NAME).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (err) {
+        console.warn("Unable to save media asset:", err);
+      }
+    }
+
+    async function getPersistedAsset(key) {
+      try {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE_NAME, "readonly");
+          const req = tx.objectStore(MEDIA_STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function deletePersistedAsset(key) {
+      try {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE_NAME, "readwrite");
+          tx.objectStore(MEDIA_STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (err) {}
+    }
+
     let activeCategory = "All";
     let isAuthorizedEditor = false;
     let currentEditorName = "";
@@ -689,11 +747,12 @@
             const targetChar = CAST_MEMBERS.find((item) => item.id === charId);
             if (!file || !targetChar) return;
             const reader = new FileReader();
-            reader.onload = () => {
+            reader.onload = async () => {
               if (typeof reader.result === "string") {
                 targetChar.photo = reader.result;
+                await savePersistedAsset(`char_photo_${targetChar.id}`, reader.result);
                 renderRosterAndCards();
-                showToast(`Updated photo for ${targetChar.name}`);
+                showToast(`Saved photo for ${targetChar.name}`);
               }
             };
             reader.readAsDataURL(file);
@@ -758,7 +817,7 @@
         showToast("Only authorized editors can publish updates");
         return;
       }
-      showToast("Showcase state is ready for deployment");
+      showToast("All uploaded photos, videos, and music are saved in this browser");
     });
 
     document.querySelectorAll("[data-nav]").forEach((btn) => {
@@ -801,12 +860,13 @@
       const file = e.target.files?.[0];
       if (!file || !homepageCastPhotoImg) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         if (typeof reader.result === "string") {
           homepageCastPhotoImg.src = reader.result;
           homepageCastPhotoImg.classList.remove("hidden");
           homepageCastPlaceholder?.classList.add("hidden");
-          showToast(`Updated Group / Cast photo: ${file.name}`);
+          await savePersistedAsset("homepage_cast_photo", reader.result);
+          showToast(`Saved Group / Cast photo: ${file.name}`);
         }
       };
       reader.readAsDataURL(file);
@@ -822,10 +882,11 @@
       const artworkContainer = document.getElementById("cover-artwork-container");
       if (!file || !artworkContainer) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         if (typeof reader.result === "string") {
           artworkContainer.innerHTML = `<img src="${reader.result}" alt="Custom Cover Art" class="w-full h-full object-cover" />`;
-          showToast(`Updated cover artwork: ${file.name}`);
+          await savePersistedAsset("cover_artwork_image", reader.result);
+          showToast(`Saved cover artwork: ${file.name}`);
         }
       };
       reader.readAsDataURL(file);
@@ -847,7 +908,7 @@
       updateVideoMuteUI();
     });
 
-    coverVideoUpload?.addEventListener("change", (e) => {
+    coverVideoUpload?.addEventListener("change", async (e) => {
       if (!isAuthorizedEditor) {
         showToast("Only authorized editors can load a custom story video");
         e.target.value = "";
@@ -860,7 +921,8 @@
       coverLocalVideo.classList.remove("hidden");
       coverCanvas?.classList.add("hidden");
       coverLocalVideo.play().catch(() => {});
-      showToast(`Loaded video: ${file.name}`);
+      await savePersistedAsset("cover_story_video_blob", file);
+      showToast(`Saved video: ${file.name}`);
     });
 
     function drawCoverCanvas() {
@@ -922,14 +984,7 @@
       updateMusicLabels();
     }
 
-    async function setCustomAudioSource(sourceUrl, labelText) {
-      if (!isAuthorizedEditor) {
-        showToast("Only authorized editors can edit the music");
-        return;
-      }
-      const wasPlaying = isMusicPlaying;
-      await stopAllMusic();
-
+    async function applyAudioSourceInternal(sourceUrl, labelText) {
       if (!customAudioPlayer) {
         customAudioPlayer = new Audio();
         customAudioPlayer.loop = true;
@@ -937,6 +992,20 @@
       customAudioPlayer.src = sourceUrl;
       customAudioSourceLabel = labelText;
       updateTrackStatusText();
+    }
+
+    async function setCustomAudioSource(sourceUrl, labelText, persistPayload = null) {
+      if (!isAuthorizedEditor) {
+        showToast("Only authorized editors can edit the music");
+        return;
+      }
+      const wasPlaying = isMusicPlaying;
+      await stopAllMusic();
+      await applyAudioSourceInternal(sourceUrl, labelText);
+
+      if (persistPayload) {
+        await savePersistedAsset("custom_music_track", persistPayload);
+      }
 
       if (wasPlaying) {
         try {
@@ -947,7 +1016,7 @@
           showToast("Loaded track; tap Music button to play");
         }
       }
-      showToast(`Updated music track: ${labelText}`);
+      showToast(`Saved music track: ${labelText}`);
     }
 
     applyMusicUrlBtn?.addEventListener("click", async () => {
@@ -960,7 +1029,7 @@
         showToast("Please enter an audio URL first");
         return;
       }
-      await setCustomAudioSource(url, url);
+      await setCustomAudioSource(url, url, { type: "url", url, label: url });
     });
 
     customMusicFileUpload?.addEventListener("change", async (e) => {
@@ -972,7 +1041,7 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const objectUrl = URL.createObjectURL(file);
-      await setCustomAudioSource(objectUrl, file.name);
+      await setCustomAudioSource(objectUrl, file.name, { type: "blob", blob: file, label: file.name });
       e.target.value = "";
     });
 
@@ -989,6 +1058,7 @@
       }
       customAudioSourceLabel = "";
       if (customMusicUrlInput) customMusicUrlInput.value = "";
+      await deletePersistedAsset("custom_music_track");
       updateTrackStatusText();
       showToast("Reverted to built-in Amazonian synth");
       if (wasPlaying) {
@@ -1047,10 +1117,52 @@
     document.getElementById("cover-music-toggle-btn")?.addEventListener("click", toggleAmbientMusic);
     document.getElementById("nav-music-toggle-btn")?.addEventListener("click", toggleAmbientMusic);
 
+    // Restore Persisted Images, Video, and Audio on Page Load
+    async function restorePersistedMedia() {
+      const savedCoverArt = await getPersistedAsset("cover_artwork_image");
+      const artworkContainer = document.getElementById("cover-artwork-container");
+      if (typeof savedCoverArt === "string" && artworkContainer) {
+        artworkContainer.innerHTML = `<img src="${savedCoverArt}" alt="Custom Cover Art" class="w-full h-full object-cover" />`;
+      }
+
+      const savedCastPhoto = await getPersistedAsset("homepage_cast_photo");
+      if (typeof savedCastPhoto === "string" && homepageCastPhotoImg) {
+        homepageCastPhotoImg.src = savedCastPhoto;
+        homepageCastPhotoImg.classList.remove("hidden");
+        homepageCastPlaceholder?.classList.add("hidden");
+      }
+
+      const savedVideoBlob = await getPersistedAsset("cover_story_video_blob");
+      if (savedVideoBlob instanceof Blob && coverLocalVideo) {
+        coverLocalVideo.src = URL.createObjectURL(savedVideoBlob);
+        coverLocalVideo.classList.remove("hidden");
+        coverCanvas?.classList.add("hidden");
+        coverLocalVideo.play().catch(() => {});
+      }
+
+      for (const member of CAST_MEMBERS) {
+        const savedCharPhoto = await getPersistedAsset(`char_photo_${member.id}`);
+        if (typeof savedCharPhoto === "string") {
+          member.photo = savedCharPhoto;
+        }
+      }
+      renderRosterAndCards();
+
+      const savedMusic = await getPersistedAsset("custom_music_track");
+      if (savedMusic && savedMusic.type === "url" && savedMusic.url) {
+        await applyAudioSourceInternal(savedMusic.url, savedMusic.label || savedMusic.url);
+        if (customMusicUrlInput) customMusicUrlInput.value = savedMusic.url;
+      } else if (savedMusic && savedMusic.type === "blob" && savedMusic.blob instanceof Blob) {
+        const blobUrl = URL.createObjectURL(savedMusic.blob);
+        await applyAudioSourceInternal(blobUrl, savedMusic.label || "Saved Audio Track");
+      }
+    }
+
     // Initialize Page
     updateEditorPermissionUI();
     updateVideoMuteUI();
     renderRosterAndCards();
+    restorePersistedMedia();
     requestAnimationFrame(drawCoverCanvas);
   </script>
 </body>
